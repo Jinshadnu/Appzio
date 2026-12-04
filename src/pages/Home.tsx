@@ -308,19 +308,35 @@ const clientTestimonials = [
 
 const techRows = [
   {
-    category: 'Web',
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5', 'JavaScript'],
+    num: '01',
+    id: 'web',
+    category: 'Web Engineering',
+    subtitle: 'Sub-second edge web portals & storefronts',
+    accent: '#16BDEB',
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5', 'Vite'],
   },
   {
-    category: 'Mobile',
-    items: ['Flutter', 'Dart', 'Kotlin', 'Swift', 'Firebase'],
+    num: '02',
+    id: 'mobile',
+    category: 'Mobile Platforms',
+    subtitle: 'Fluid 60fps iOS & Android experiences',
+    accent: '#3B82F6',
+    items: ['Flutter', 'Dart', 'Swift', 'Kotlin', 'Firebase'],
   },
   {
-    category: 'Backend',
-    items: ['Node.js', 'PHP / Laravel', 'PostgreSQL', 'MySQL', 'Redis', 'REST APIs'],
+    num: '03',
+    id: 'backend',
+    category: 'Backend & Data',
+    subtitle: 'Scalable APIs, ERP engines & secure ledgers',
+    accent: '#8B5CF6',
+    items: ['Node.js', 'PHP / Laravel', 'PostgreSQL', 'MySQL', 'Redis', 'REST & GraphQL'],
   },
   {
-    category: 'Desktop & Ops',
+    num: '04',
+    id: 'desktop',
+    category: 'Desktop & Cloud Ops',
+    subtitle: 'Offline POS workstations & global CDN hosting',
+    accent: '#2CE0FF',
     items: ['Electron', 'Flutter Desktop', 'SQLite', 'Docker', 'Cloudflare', 'CI/CD'],
   },
 ];
@@ -1788,37 +1804,112 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 9 — 07 TECHNOLOGY
+          SECTION 9 — 07 TECHNOLOGY (Executive Architecture Stack Matrix)
       ══════════════════════════════════════════════════ */}
-      <section aria-labelledby="stack-heading" className="border-t border-bone/10 py-24 sm:py-28">
-        <div className="shell grid gap-12 lg:grid-cols-12">
+      <section aria-labelledby="stack-heading" className="relative overflow-hidden border-t border-bone/10 py-24 sm:py-32">
+        {/* Subtle Ambient Right Glow */}
+        <div
+          className="pointer-events-none absolute -right-32 bottom-10 h-[480px] w-[480px] rounded-full opacity-45 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(35,100,216,0.18), rgba(99,38,197,0.12) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="shell relative grid gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Sticky Header Column (4 cols) */}
           <div className="lg:col-span-4">
-            <SectionLabel index="07" label="Technology" />
-            <h2 id="stack-heading" className="mt-6 text-[clamp(2.2rem,3.8vw,3.4rem)] leading-[1.02]">
-              Chosen for speed, security and the long run.
-            </h2>
+            <div className="lg:sticky lg:top-28">
+              <SectionLabel index="07" label="Technology" />
+
+              <h2
+                id="stack-heading"
+                className="mt-5 font-display text-[clamp(2.2rem,3.9vw,3.45rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white"
+              >
+                Chosen for{' '}
+                <span className="text-brand-gradient-bright">speed, security</span>{' '}
+                and longevity.
+              </h2>
+
+              <p className="mt-5 font-sans text-[0.98rem] leading-[1.7] text-slate-300/85">
+                Every framework in our production stack is battle-tested for type safety, rapid iteration, and long-term maintainability without vendor lock-in.
+              </p>
+
+              {/* Architectural Standard Summary Card */}
+              <div className="mt-9 rounded-2xl border border-bone/10 bg-[#0B1221]/95 p-5">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2CE0FF]">
+                  Engineering Standards
+                </p>
+                <div className="mt-4 space-y-2.5 border-t border-bone/10 pt-4">
+                  {[
+                    'Strict TypeScript & Automated QA',
+                    'Edge CDN Caching & SSL Encryption',
+                    'Clean Modular API Architecture',
+                  ].map((std) => (
+                    <div key={std} className="flex items-center gap-2.5 font-sans text-xs text-slate-200">
+                      <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#16BDEB]/15 text-[#2CE0FF]">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                      <span>{std}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
 
-          <dl className="lg:col-span-8">
-            {techRows.map((row) => (
-              <div
+          {/* Right 2x2 Stack Architecture Cards (8 cols) */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {techRows.map((row, idx) => (
+              <motion.div
                 key={row.category}
-                className="grid gap-3 border-b border-bone/10 py-6 first:border-t sm:grid-cols-[10rem_1fr]"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.65, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-bone/12 bg-[#0C1324]/95 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/45 hover:bg-[#101A30] sm:p-7"
               >
-                <dt className="eyebrow pt-2 text-bone/45">{row.category}</dt>
-                <dd className="flex flex-wrap gap-x-2 gap-y-1 font-display text-[clamp(1.3rem,2.2vw,1.9rem)] tracking-tight text-bone/85">
-                  {row.items.map((tech, idx) => (
-                    <span key={tech}>
+                <span
+                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-[#070B14]"
+                      style={{ color: row.accent }}
+                    >
+                      <CapabilityIcon id={row.id === 'backend' ? 'software' : row.id === 'web' ? 'websites' : row.id} />
+                    </span>
+                    <span className="font-mono text-xs text-slate-400">{row.num}</span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-white">
+                    {row.category}
+                  </h3>
+                  <p className="mt-1.5 font-sans text-xs text-slate-400">
+                    {row.subtitle}
+                  </p>
+                </div>
+
+                {/* Structured Technology Pills */}
+                <div className="mt-6 flex flex-wrap gap-2 border-t border-bone/10 pt-5">
+                  {row.items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-bone/12 bg-[#070B14]/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors group-hover:border-bone/20 hover:!border-[#16BDEB]/60 hover:text-[#2CE0FF]"
+                    >
                       {tech}
-                      {idx < row.items.length - 1 && (
-                        <span className="ml-2 text-[#16BDEB]/35">/</span>
-                      )}
                     </span>
                   ))}
-                </dd>
-              </div>
+                </div>
+              </motion.div>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
