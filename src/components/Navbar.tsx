@@ -1,26 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Phone, Mail, MapPin, ArrowRight, MessageCircle } from 'lucide-react';
-import { useWebsiteData } from '../context/WebsiteDataContext';
+import { Link, useLocation } from 'react-router-dom';
 import { getAssetUrl } from '../utils/asset';
+import { ArrowUpRightIcon } from './common/CtaBand';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-  const { settings } = useWebsiteData();
-
-  const isHome = location.pathname === '/';
-  // Transparent navbar when at the top of the homepage over the hero banner
-  const isTransparent = isHome && !isScrolled;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -28,189 +20,138 @@ export const Navbar: React.FC = () => {
   }, [location.pathname]);
 
   const navLinks = [
-    { label: 'Home', target: '#hero', route: '/' },
-    { label: 'About Us', target: '#about', route: '/about' },
-    { label: 'Our Services', target: '#services', route: '/services' },
-    { label: 'Our Work', target: '#portfolio', route: '/portfolio' },
-    { label: 'Contact Us', target: '#contact', route: '/contact' },
+    { label: 'Work', to: '/portfolio' },
+    { label: 'Services', to: '/services' },
+    { label: 'Studio', to: '/about' },
+    { label: 'Contact', to: '/contact' },
   ];
 
-  const handleNavClick = (e: React.MouseEvent, item: typeof navLinks[0]) => {
-    if (isHome && item.target.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(item.target);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        setMobileMenuOpen(false);
-      }
-    } else if (!isHome && item.target.startsWith('#')) {
-      e.preventDefault();
-      navigate(`/${item.target}`);
-      setMobileMenuOpen(false);
+  const isActive = (to: string) => {
+    if (to === '/portfolio') {
+      return location.pathname.startsWith('/portfolio') || location.pathname.startsWith('/work');
     }
+    return location.pathname === to;
   };
-
-  const phoneDisplay = settings.contact_phone || '+91 9526026636';
-  const phoneClean = phoneDisplay.replace(/[^0-9]/g, '');
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isTransparent
-            ? 'bg-gradient-to-b from-slate-950/80 via-slate-950/30 to-transparent py-4 sm:py-5'
-            : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-md shadow-slate-200/30 py-3 sm:py-3.5'
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          isScrolled || mobileMenuOpen
+            ? 'border-b border-bone/10 bg-ink/85 backdrop-blur-xl'
+            : 'border-b border-transparent bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
-          
-          {/* Logo: White logo over transparent hero; Dark logo when scrolled or on subpages */}
+        <div className="shell flex h-[72px] items-center justify-between gap-6">
+          {/* Official Appzio Brand Logo */}
           <Link
             to="/"
-            className="flex items-center gap-3 group focus:outline-none shrink-0"
-            aria-label="APPZIO Homepage"
+            aria-label="APPZIO home"
+            className="relative z-10 inline-flex items-center gap-2.5 group"
           >
             <img
-              src={getAssetUrl(isTransparent ? '/logo-horizontal-white.png' : '/logo-horizontal.png')}
+              src={getAssetUrl('/logo-horizontal-white.png')}
               alt="APPZIO"
-              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav
-            className={`hidden md:flex items-center space-x-1 lg:space-x-1.5 px-3 py-1.5 rounded-full transition-all duration-300 ${
-              isTransparent
-                ? 'bg-white/10 backdrop-blur-md border border-white/20 shadow-sm'
-                : 'bg-slate-50/90 border border-slate-200/80 shadow-inner'
-            }`}
-          >
+          {/* Desktop Center Navigation */}
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
             {navLinks.map((item) => {
-              const isActive =
-                location.pathname === item.route ||
-                (isHome && location.hash === item.target);
-
+              const active = isActive(item.to);
               return (
-                <a
-                  key={item.label}
-                  href={item.target}
-                  onClick={(e) => handleNavClick(e, item)}
-                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                    isTransparent
-                      ? isActive
-                        ? 'text-white bg-white/20 shadow-xs font-bold'
-                        : 'text-slate-100 hover:text-white hover:bg-white/15'
-                      : isActive
-                      ? 'text-[#2364D8] bg-white shadow-xs font-bold'
-                      : 'text-slate-600 hover:text-[#2364D8] hover:bg-white/60'
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`rounded-full px-4 py-2 text-[0.92rem] transition-colors ${
+                    active
+                      ? 'bg-bone/10 text-bone font-medium'
+                      : 'text-bone/70 hover:text-bone'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <span
-                      className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ${
-                        isTransparent ? 'bg-[#16BDEB]' : 'bg-[#2364D8]'
-                      }`}
-                    />
-                  )}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
-          {/* Right Action: CTA Button & WhatsApp/Phone Shortcut */}
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#contact"
-              onClick={(e) => {
-                if (isHome) {
-                  e.preventDefault();
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  navigate('/#contact');
-                }
-              }}
-              className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full text-sm font-bold text-white transition-all duration-300 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/35 hover:scale-[1.02] active:scale-[0.98]"
-              style={{
-                background: 'linear-gradient(120deg, #16BDEB 0%, #2364D8 50%, #252B9B 100%)',
-              }}
-            >
-              <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+          {/* Right Status + Primary CTA */}
+          <div className="hidden items-center gap-5 md:flex">
+            <span className="hidden items-center gap-2 text-xs text-bone/60 lg:flex">
+              <span className="live-dot" />
+              Available for projects
+            </span>
+            <Link to="/contact" className="btn btn-primary !py-1.5 !text-[0.88rem]">
+              <span>Start a project</span>
+              <span className="btn-dot">
+                <ArrowUpRightIcon />
+              </span>
+            </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`md:hidden p-2.5 rounded-xl border transition-colors focus:outline-none ${
-              isTransparent
-                ? 'bg-white/15 border-white/25 text-white hover:bg-white/25 backdrop-blur-md'
-                : 'bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200'
-            }`}
-            aria-label="Toggle Navigation Menu"
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-bone/15 text-bone transition-colors hover:border-[#16BDEB]/60 md:hidden"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                <path d="M4 8h16M4 16h16" />
+              </svg>
+            )}
           </button>
         </div>
+      </header>
 
-        {/* Mobile Slide-down Navigation Menu */}
+      {/* Mobile Fullscreen Drawer */}
+      {mobileMenuOpen && (
         <div
-          className={`md:hidden fixed inset-x-0 top-[70px] bg-slate-900/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl transition-all duration-300 overflow-hidden ${
-            mobileMenuOpen ? 'max-h-[500px] opacity-100 py-6 px-6' : 'max-h-0 opacity-0 py-0 px-6 pointer-events-none'
-          }`}
+          id="mobile-menu"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 md:hidden"
         >
-          <div className="flex flex-col space-y-3">
+          <nav className="flex flex-col gap-2">
+            <Link
+              to="/"
+              className="border-b border-bone/10 py-4 font-display text-3xl tracking-tight text-bone hover:text-[#16BDEB]"
+            >
+              Home
+            </Link>
             {navLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.target}
-                onClick={(e) => handleNavClick(e, item)}
-                className="flex items-center justify-between px-4 py-3 rounded-2xl text-base font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors border border-transparent hover:border-white/10"
+              <Link
+                key={item.to}
+                to={item.to}
+                className="border-b border-bone/10 py-4 font-display text-3xl tracking-tight text-bone hover:text-[#16BDEB]"
               >
-                <span>{item.label}</span>
-                <ArrowRight className="w-4 h-4 text-slate-400" />
-              </a>
+                {item.label}
+              </Link>
             ))}
+          </nav>
 
-            <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  if (isHome) {
-                    e.preventDefault();
-                    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    navigate('/#contact');
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl font-bold text-white text-center shadow-lg shadow-blue-500/25"
-                style={{
-                  background: 'linear-gradient(120deg, #16BDEB 0%, #2364D8 50%, #252B9B 100%)',
-                }}
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#16BDEB]" />
-                  <span>Kerala, India &bull; UAE</span>
+          <div className="space-y-5">
+            <p className="inline-flex items-center gap-2 text-xs text-bone/60">
+              <span className="live-dot" />
+              Available for new projects — UAE &amp; worldwide
+            </p>
+            <div>
+              <Link to="/contact" className="btn btn-primary w-full justify-between">
+                <span>Start a project</span>
+                <span className="btn-dot">
+                  <ArrowUpRightIcon />
                 </span>
-                <a
-                  href={`tel:${phoneClean}`}
-                  className="font-bold text-white flex items-center gap-1 hover:text-[#16BDEB]"
-                >
-                  <Phone className="w-3 h-3 text-[#16BDEB]" />
-                  <span>{phoneDisplay}</span>
-                </a>
-              </div>
+              </Link>
             </div>
           </div>
         </div>
-      </header>
+      )}
     </>
   );
 };

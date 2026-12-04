@@ -38,11 +38,11 @@ const AppContent: React.FC = () => {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-slate-900 selection:bg-[#2364D8] selection:text-white">
+    <div className="flex flex-col min-h-screen bg-ink text-bone selection:bg-[#2364D8] selection:text-white">
       {!isAdminRoute && <SplashScreen />}
       {!isAdminRoute && <Navbar />}
 
-      <main className="flex-grow">
+      <main id="main" className="flex-grow">
         <Routes>
           {/* Public Website Routes */}
           <Route path="/" element={<Home />} />
@@ -50,6 +50,8 @@ const AppContent: React.FC = () => {
           <Route path="/services" element={<Services />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:slug" element={<ProjectDetails />} />
+          <Route path="/work" element={<Portfolio />} />
+          <Route path="/work/:slug" element={<ProjectDetails />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
@@ -79,6 +81,7 @@ const AppContent: React.FC = () => {
 
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <WhatsAppFloatingButton />}
+      {!isAdminRoute && <div className="grain" aria-hidden="true" />}
     </div>
   );
 };
