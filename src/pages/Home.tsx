@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWebsiteData } from '../context/WebsiteDataContext';
+import { getAssetUrl } from '../utils/asset';
 import { BrowserFrame } from '../components/common/BrowserFrame';
 import { SectionLabel } from '../components/common/SectionLabel';
 import { CtaBand, ArrowUpRightIcon, ArrowRightIcon } from '../components/common/CtaBand';
@@ -624,53 +625,172 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 3 — 01 THE STUDIO
+          SECTION 3 — 01 THE STUDIO (Executive Editorial Split)
       ══════════════════════════════════════════════════ */}
-      <section className="py-24 sm:py-36">
-        <div className="shell grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-3">
+      <section className="relative overflow-hidden py-24 sm:py-32 lg:py-36">
+        {/* Subtle Brand Ambient Glow */}
+        <div
+          className="pointer-events-none absolute left-1/4 top-0 h-[420px] w-[520px] -translate-x-1/2 rounded-full opacity-55 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.14), rgba(35,100,216,0.1) 50%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="shell relative">
+          {/* Section Top Bar */}
+          <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-bone/10 pb-6 lg:mb-16">
             <SectionLabel index="01" label="The studio" />
+            <Link
+              to="/about"
+              className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-bone/65 transition-colors hover:text-[#16BDEB]"
+            >
+              <span>About APPZIO</span>
+              <ArrowUpRightIcon
+                size={14}
+                className="text-[#16BDEB] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
           </div>
 
-          <div className="lg:col-span-9">
-            <motion.p
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column (4 cols): Editorial Studio Visual & Positioning Card */}
+            <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(1.9rem,3.9vw,3.7rem)] leading-[1.08] tracking-[-0.035em] text-bone/40"
+              className="flex flex-col justify-between lg:col-span-4"
             >
-              We don’t just write code. We partner with forward-looking businesses to build{' '}
-              <span className="text-bone">digital assets that raise their reputation</span> and{' '}
-              <span className="serif-accent text-[#16BDEB]">accelerate growth</span> — measured in enquiries, conversions and hours given back to your team.
-            </motion.p>
+              <div className="group relative overflow-hidden rounded-3xl border border-bone/12 bg-ink-2 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.75)]">
+                <div className="img-zoom relative aspect-[4/4.6] w-full overflow-hidden">
+                  <img
+                    src={getAssetUrl('/hero-team-hd2.jpg')}
+                    alt="APPZIO Engineering & Design Studio"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-center"
+                  />
+                  {/* Refined Deep Navy Gradient Scrim */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                </div>
 
-            <div className="mt-14 grid gap-8 border-t border-bone/10 pt-10 sm:grid-cols-3">
-              {[
-                {
-                  title: 'Design-led',
-                  body: 'Obsessive typography, considered motion and interfaces your customers trust instantly.',
-                },
-                {
-                  title: 'Engineering-first',
-                  body: 'Production-tested stacks — React, Next.js, Flutter, Node.js, PostgreSQL — never bloated templates.',
-                },
-                {
-                  title: 'Business-driven',
-                  body: 'Every screen is judged on what it does for your enquiries, sales and operations.',
-                },
-              ].map((pillar, i) => (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <p className="font-display text-xl tracking-tight text-bone">{pillar.title}</p>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-bone/55">{pillar.body}</p>
-                </motion.div>
-              ))}
+                {/* Top Badge */}
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/75 px-3 py-1 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#16BDEB]" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/85">
+                    Kerala · UAE · GCC
+                  </span>
+                </div>
+
+                {/* Bottom Studio Caption */}
+                <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-bone/12 bg-ink/80 p-4 backdrop-blur-xl">
+                  <p className="font-display text-sm font-semibold text-bone">
+                    Senior Engineers on Every Call
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-bone/60">
+                    Direct collaboration from architecture to deployment — zero middlemen, zero templates.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Column (8 cols): Monumental Manifesto + 3 Elevated Pillar Cards */}
+            <div className="flex flex-col justify-between lg:col-span-8">
+              <motion.p
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-[clamp(1.75rem,3.3vw,3.15rem)] leading-[1.12] tracking-[-0.032em] text-bone/50"
+              >
+                We don’t just write code. We partner with forward-looking businesses to build{' '}
+                <span className="text-bone">digital assets that raise their reputation</span> and{' '}
+                <span className="serif-accent text-brand-gradient-bright">accelerate growth</span> — measured in enquiries, conversions and hours given back to your team.
+              </motion.p>
+
+              {/* 3 Elevated Glassmorphic Pillar Cards */}
+              <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                {[
+                  {
+                    num: '01',
+                    title: 'Design-led',
+                    tag: 'UI/UX · Motion',
+                    accent: '#16BDEB',
+                    body: 'Obsessive typography, considered motion and interfaces your customers trust on first visit.',
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    num: '02',
+                    title: 'Engineering-first',
+                    tag: 'React · Flutter · Node',
+                    accent: '#2364D8',
+                    body: 'Production-tested stacks — React, Next.js, Flutter, Node.js, PostgreSQL — never bloated templates.',
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    num: '03',
+                    title: 'Business-driven',
+                    tag: 'Conversion · ROI',
+                    accent: '#6326C5',
+                    body: 'Every screen is judged on what it delivers for your enquiries, sales and daily operations.',
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                        <polyline points="16 7 22 7 22 13" />
+                      </svg>
+                    ),
+                  },
+                ].map((pillar, i) => (
+                  <motion.div
+                    key={pillar.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-bone/10 bg-ink-2/90 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/40 hover:bg-ink-3/90"
+                  >
+                    {/* Hover Top Brand Line */}
+                    <span
+                      className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100"
+                      aria-hidden="true"
+                    />
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-ink/80 transition-colors group-hover:border-[#16BDEB]/40"
+                          style={{ color: pillar.accent }}
+                        >
+                          {pillar.icon}
+                        </span>
+                        <span className="font-mono text-[11px] text-bone/35">{pillar.num}</span>
+                      </div>
+
+                      <p className="mt-6 font-display text-xl font-semibold tracking-tight text-bone">
+                        {pillar.title}
+                      </p>
+                      <p className="mt-2.5 text-[0.9rem] leading-relaxed text-bone/60">
+                        {pillar.body}
+                      </p>
+                    </div>
+
+                    <p className="mt-6 border-t border-bone/10 pt-3.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#16BDEB]/80">
+                      {pillar.tag}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
