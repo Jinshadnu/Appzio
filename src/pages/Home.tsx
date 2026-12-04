@@ -317,31 +317,54 @@ const techRows = [
   },
 ];
 
-const featuredFallback = [
+interface FeaturedWorkItem {
+  slug: string;
+  num: string;
+  category: string;
+  filterGroup: 'Websites' | 'E-commerce' | 'ERP & Software';
+  location: string;
+  title: string;
+  headline: string;
+  description: string;
+  impact: string;
+  url: string;
+  liveUrl?: string;
+  image: string;
+  accent: string;
+  tags: string[];
+}
+
+const featuredFallback: FeaturedWorkItem[] = [
   {
     slug: 'tephra-ae',
     num: '01',
-    category: 'Corporate website',
+    category: 'Corporate Portal',
+    filterGroup: 'Websites',
     location: 'Dubai, UAE',
     title: 'TEPHRA',
     headline: 'A corporate presence with the precision of the engineering behind it.',
     description:
       'A Swiss-inspired corporate portal presenting multi-discipline MEP contracting capabilities, local UAE SEO schemas and direct procurement routing.',
+    impact: '99+ Core Web Vitals · UAE Tender Ready',
     url: 'tephra.ae',
-    image: '/assets/projects/tephra-preview.png',
+    liveUrl: 'https://tephra.ae/',
+    image: '/assets/projects/tephra-full.png',
     accent: '#16BDEB',
     tags: ['Corporate SEO', 'Responsive UI', 'WhatsApp Routing'],
   },
   {
     slug: 'ghaf-books-media',
     num: '02',
-    category: 'E-commerce platform',
+    category: 'E-commerce Platform',
+    filterGroup: 'E-commerce',
     location: 'India & GCC',
     title: 'Ghaf Books & Media',
     headline: 'An editorial bookstore that honours the written word.',
     description:
       'An inviting literary commerce platform with dynamic catalogue filtering, multi-format editions and streamlined checkout built for fast discovery.',
+    impact: 'Instant Search · Multi-Format Checkout',
     url: 'ghafbooksandmedia.com',
+    liveUrl: 'https://ghafbooksandmedia.com/',
     image: '/assets/projects/ghafbooks-preview.png',
     accent: '#2364D8',
     tags: ['Next.js', 'E-commerce', 'Payment Gateway'],
@@ -349,13 +372,16 @@ const featuredFallback = [
   {
     slug: 'prime-time-typing',
     num: '03',
-    category: 'Business website',
+    category: 'Business Portal',
+    filterGroup: 'Websites',
     location: 'Abu Dhabi, UAE',
     title: 'Prime Time Typing',
     headline: '30+ government services, made simple to navigate.',
     description:
       'A bilingual English & Arabic business portal organising Tasheel, MOHRE, ICP and MOFA document services with instant WhatsApp consultation.',
+    impact: '2x Daily Enquiries · Bilingual UI',
     url: 'primetimetypingservice.com',
+    liveUrl: 'https://primetimetypingservice.com/',
     image: '/assets/projects/primetime-preview.png',
     accent: '#6326C5',
     tags: ['Bilingual UI', 'UAE Local SEO', 'Lead Conversion'],
@@ -363,13 +389,16 @@ const featuredFallback = [
   {
     slug: 'mikhael-gold-diamonds',
     num: '04',
-    category: 'Luxury showcase',
+    category: 'Luxury Showcase',
+    filterGroup: 'Websites',
     location: 'Kerala, India',
     title: 'Mikhael Gold & Diamonds',
     headline: 'Royal Kerala craftsmanship, translated into a refined digital showroom.',
     description:
       'A bespoke jewellery showcase pairing high-resolution bridal collections with editorial typography and direct boutique appointment booking.',
+    impact: 'BIS 916 Bridal Digital Showroom',
     url: 'mikhaelgold.com',
+    liveUrl: 'https://jinshadnu.github.io/mikhael-gold/',
     image: '/assets/projects/mikhaelgold-preview.png',
     accent: '#16BDEB',
     tags: ['Luxury UI', 'Art Direction', 'Mobile Showroom'],
@@ -377,13 +406,16 @@ const featuredFallback = [
   {
     slug: 'bestie-detergents',
     num: '05',
-    category: 'FMCG brand website',
+    category: 'FMCG Brand Website',
+    filterGroup: 'Websites',
     location: 'Kerala, India',
     title: 'Bestie Detergents',
     headline: 'Experience the power of perfect clean, presented with modern brand polish.',
     description:
       'A fast-loading FMCG product showcase for laundry liquids, dishwash and floor cleaners with structured local SEO and direct distributor enquiry routing.',
+    impact: '5.0★ Brand Rating · WebP Speed',
     url: 'bestiedetergents.com',
+    liveUrl: 'https://bestiedetergents.com/',
     image: '/assets/projects/bestie-preview.webp',
     accent: '#2364D8',
     tags: ['FMCG Brand', 'WebP Performance', 'Distributor Enquiries'],
@@ -392,11 +424,13 @@ const featuredFallback = [
     slug: 'primetime-erp',
     num: '06',
     category: 'ERP & Billing Software',
+    filterGroup: 'ERP & Software',
     location: 'Abu Dhabi, UAE',
     title: 'Prime Time ERP',
     headline: 'Custom ERP & UAE VAT billing built for high-volume service operations.',
     description:
       'An end-to-end ERP suite unifying split-VAT invoicing, government fee ledgers, corporate credit accounts, staff tracking and real-time cash reconciliation.',
+    impact: 'UAE FTA VAT Compliant · POS Ready',
     url: 'primetimeerp.appzio.net',
     image: '/assets/projects/apex-cover.png',
     accent: '#6326C5',
@@ -422,6 +456,7 @@ export const Home: React.FC = () => {
   const { projects } = useWebsiteData();
   const [openCap, setOpenCap] = useState<string>('websites');
   const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
+  const [workFilter, setWorkFilter] = useState<'All' | 'Websites' | 'E-commerce' | 'ERP & Software'>('All');
 
   useEffect(() => {
     document.title = 'APPZIO — Digital Solutions That Move Your Business Forward';
@@ -1043,98 +1078,195 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 5 — 03 SELECTED WORK (Alternating Browser Showcases)
+          SECTION 5 — 03 SELECTED WORK (Architectural Case Study Stage Cards)
       ══════════════════════════════════════════════════ */}
-      <section aria-labelledby="work-heading" className="py-24 sm:py-36">
-        <div className="shell">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <div>
+      <section aria-labelledby="work-heading" className="relative overflow-hidden py-24 sm:py-32">
+        {/* Subtle Ambient Cyan/Blue Depth */}
+        <div
+          className="pointer-events-none absolute right-0 top-24 h-[520px] w-[520px] rounded-full opacity-45 blur-[140px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.16), rgba(35,100,216,0.10) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="shell relative">
+          {/* Balanced 12-Col Section Header + Interactive Filter Bar */}
+          <div className="grid items-end gap-8 border-b border-bone/10 pb-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <SectionLabel index="03" label="Selected work" />
-              <h2 id="work-heading" className="mt-6 text-[clamp(2.8rem,6.4vw,6.2rem)] leading-[0.94]">
+              <h2
+                id="work-heading"
+                className="mt-5 font-display text-[clamp(2.4rem,4.6vw,3.95rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white"
+              >
                 Work that{' '}
-                <span className="serif-accent text-brand-gradient-bright">earns</span> trust.
+                <span className="text-brand-gradient-bright">earns trust.</span>
               </h2>
             </div>
-            <p className="max-w-sm text-bone/60">
-              Corporate portals, commerce, luxury retail and enterprise software — built for clients in Dubai, Abu Dhabi and Kerala.
-            </p>
+
+            <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end lg:text-right">
+              <p className="max-w-md font-sans text-[0.98rem] leading-relaxed text-slate-300/85">
+                Corporate portals, e-commerce, luxury showcases, and enterprise ERP systems delivered for clients across Dubai, Abu Dhabi, and Kerala.
+              </p>
+
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter featured work">
+                {(['All', 'Websites', 'E-commerce', 'ERP & Software'] as const).map((tab) => {
+                  const active = workFilter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setWorkFilter(tab)}
+                      className={`rounded-full px-4 py-1.5 font-sans text-xs font-medium transition-all ${
+                        active
+                          ? 'bg-brand-gradient text-white shadow-brand-sm'
+                          : 'border border-bone/15 bg-bone/[0.03] text-bone/65 hover:border-[#16BDEB]/50 hover:text-bone'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          <div className="mt-20 space-y-28 sm:space-y-36">
-            {featuredFallback.map((work, idx) => {
-              const reversed = idx % 2 === 1;
-              return (
-                <motion.article
-                  key={work.slug}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative"
-                >
-                  <Link
-                    to={`/portfolio/${work.slug}`}
-                    aria-label={`${work.title} — ${work.category} case study`}
-                    className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+          {/* Architectural Case Study Stage Cards */}
+          <div className="mt-12 space-y-8 sm:space-y-10">
+            {featuredFallback
+              .filter((w) => workFilter === 'All' || w.filterGroup === workFilter)
+              .map((work, idx) => {
+                const reversed = idx % 2 === 1;
+                return (
+                  <motion.article
+                    key={work.slug}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                    className="group relative overflow-hidden rounded-[26px] border border-bone/12 bg-[#0B1221]/95 p-5 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] transition-all duration-500 hover:border-[#16BDEB]/40 sm:p-8 lg:p-10"
                   >
-                    {/* Browser Frame Side */}
-                    <div className={`relative lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
-                      <div
-                        className="pointer-events-none absolute -inset-10 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
-                        style={{
-                          background: `radial-gradient(closest-side, ${work.accent}33, transparent)`,
-                        }}
-                        aria-hidden="true"
-                      />
-                      <div className="img-zoom relative">
-                        <BrowserFrame url={work.url} src={work.image} alt={`${work.title} website`} />
-                      </div>
-                    </div>
+                    {/* Animated Top Appzio Brand Accent Bar */}
+                    <span
+                      className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-700 group-hover:scale-x-100"
+                      aria-hidden="true"
+                    />
 
-                    {/* Editorial Copy Side */}
-                    <div className={`lg:col-span-5 ${reversed ? 'lg:order-1' : ''}`}>
-                      <p className="eyebrow flex items-center gap-3 text-bone/50">
-                        <span style={{ color: work.accent }}>{work.num}</span>
-                        <span>{work.category}</span>
-                        <span className="h-px w-6 bg-bone/20" />
-                        <span>{work.location}</span>
-                      </p>
-
-                      <h3 className="mt-5 text-[clamp(2.3rem,4.4vw,4.1rem)] leading-[0.98] text-bone transition-colors group-hover:text-[#16BDEB]">
-                        {work.title}
-                      </h3>
-
-                      <p className="serif-accent mt-4 text-2xl leading-snug text-bone/80">
-                        {work.headline}
-                      </p>
-
-                      <p className="mt-4 text-[0.96rem] leading-relaxed text-bone/60">
-                        {work.description}
-                      </p>
-
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {work.tags.map((tag) => (
-                          <span key={tag} className="chip">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-bone">
-                        <span className="link-underline">View case study</span>
-                        <ArrowUpRightIcon
-                          size={15}
-                          className="text-[#16BDEB] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                      {/* Browser Frame Showcase (7 cols) */}
+                      <div className={`relative lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
+                        <div
+                          className="pointer-events-none absolute -inset-8 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-90"
+                          style={{
+                            background: `radial-gradient(closest-side, ${work.accent}2E, transparent)`,
+                          }}
+                          aria-hidden="true"
                         />
+                        <Link
+                          to={`/portfolio/${work.slug}`}
+                          aria-label={`${work.title} — ${work.category} case study`}
+                          className="img-zoom relative block"
+                        >
+                          <BrowserFrame url={work.url} src={work.image} alt={`${work.title} website`} />
+                        </Link>
+                      </div>
+
+                      {/* Editorial Case Study Details (5 cols) */}
+                      <div className={`flex flex-col justify-between lg:col-span-5 ${reversed ? 'lg:order-1' : ''}`}>
+                        <div>
+                          {/* Meta Row */}
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="font-mono text-xs font-semibold text-[#16BDEB]">
+                              {work.num}
+                            </span>
+                            <span className="rounded-full border border-[#16BDEB]/25 bg-[#16BDEB]/[0.08] px-3 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#2CE0FF]">
+                              {work.category}
+                            </span>
+                            <span className="font-mono text-[11px] text-slate-400">
+                              {work.location}
+                            </span>
+                          </div>
+
+                          <Link to={`/portfolio/${work.slug}`} className="block">
+                            <h3 className="mt-4 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white transition-colors group-hover:text-[#2CE0FF]">
+                              {work.title}
+                            </h3>
+                          </Link>
+
+                          <p className="mt-3 font-display text-[1.08rem] font-medium leading-[1.45] text-slate-200">
+                            {work.headline}
+                          </p>
+
+                          <p className="mt-3 font-sans text-[0.94rem] leading-[1.68] text-slate-400">
+                            {work.description}
+                          </p>
+
+                          {/* Impact & Delivery Strip */}
+                          <div className="mt-6 grid grid-cols-1 gap-3 border-y border-bone/10 py-4 sm:grid-cols-2">
+                            <div>
+                              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400">
+                                Deliverable Outcome
+                              </p>
+                              <p className="mt-1 font-sans text-xs font-semibold text-[#2CE0FF]">
+                                {work.impact}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400">
+                                Production Domain
+                              </p>
+                              <p className="mt-1 truncate font-mono text-xs text-slate-200">
+                                {work.url}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Tech Chips */}
+                          <div className="mt-5 flex flex-wrap gap-1.5">
+                            {work.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-md border border-bone/10 bg-[#070B14]/90 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Actions Row */}
+                        <div className="mt-7 flex flex-wrap items-center gap-3">
+                          <Link
+                            to={`/portfolio/${work.slug}`}
+                            className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-5 py-2.5 font-sans text-xs font-semibold text-white shadow-brand-sm transition-all hover:brightness-110"
+                          >
+                            <span>View case study</span>
+                            <ArrowUpRightIcon size={14} />
+                          </Link>
+
+                          {work.liveUrl && (
+                            <a
+                              href={work.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-bone/15 bg-bone/[0.03] px-4 py-2.5 font-sans text-xs font-medium text-bone/80 transition-colors hover:border-[#16BDEB]/50 hover:text-white"
+                            >
+                              <span>Live site</span>
+                              <ArrowUpRightIcon size={13} className="text-[#16BDEB]" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </Link>
-                </motion.article>
-              );
-            })}
+                  </motion.article>
+                );
+              })}
           </div>
 
-          <div className="mt-24 flex justify-center">
+          <div className="mt-16 flex justify-center">
             <Link to="/portfolio" className="btn btn-ghost">
               <span>View all {totalProjectsCount} projects</span>
               <span className="btn-dot">
