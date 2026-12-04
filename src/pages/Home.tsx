@@ -720,48 +720,64 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column (4 cols): Editorial Studio Visual & Positioning Card */}
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column (4 cols): Architectural Studio Profile Card */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col justify-between lg:col-span-4"
+              className="lg:col-span-4"
             >
-              <div className="group relative overflow-hidden rounded-3xl border border-bone/12 bg-ink-2 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.75)]">
-                <div className="img-zoom relative aspect-[4/4.6] w-full overflow-hidden">
+              <div className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-bone/12 bg-[#0B1221] shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)] transition-colors duration-500 hover:border-[#16BDEB]/40">
+                {/* Clean Unobstructed Studio Photograph */}
+                <div className="img-zoom relative aspect-[16/11] w-full overflow-hidden">
                   <img
-                    src={getAssetUrl('/hero-team-hd2.jpg')}
-                    alt="APPZIO Engineering & Design Studio"
+                    src={getAssetUrl('/hero-bg-realistic-hd.jpg')}
+                    alt="APPZIO Engineering Studio"
                     loading="lazy"
                     className="h-full w-full object-cover object-center"
                   />
-                  {/* Refined Deep Navy Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1221] via-[#0B1221]/25 to-transparent" />
                 </div>
 
-                {/* Top Badge */}
-                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/75 px-3 py-1 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#16BDEB]" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/85">
-                    Kerala · UAE · GCC
-                  </span>
-                </div>
+                {/* Structured Studio Details Panel */}
+                <div className="flex flex-1 flex-col justify-between p-6 pt-4 sm:p-7 sm:pt-5">
+                  <div>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#16BDEB]/25 bg-[#16BDEB]/[0.08] px-3 py-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#16BDEB]" />
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2CE0FF]">
+                        Kerala · UAE · GCC
+                      </span>
+                    </div>
 
-                {/* Bottom Studio Caption */}
-                <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-bone/12 bg-ink/80 p-4 backdrop-blur-xl">
-                  <p className="font-display text-sm font-semibold text-bone">
-                    Senior Engineers on Every Call
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-bone/60">
-                    Direct collaboration from architecture to deployment — zero middlemen, zero templates.
-                  </p>
+                    <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-white">
+                      Senior Engineers on Every Call
+                    </h3>
+                    <p className="mt-2 font-sans text-xs leading-[1.65] text-slate-300/80">
+                      Direct collaboration from system architecture to cloud deployment — zero account-manager handoffs, zero templates.
+                    </p>
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-2 gap-4 border-t border-bone/10 pt-4">
+                    <div>
+                      <p className="font-display text-base font-bold text-white">In-House</p>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        Engineering team
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-display text-base font-bold text-[#2CE0FF]">100%</p>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        Bespoke code
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Column (8 cols): Crisp Executive Headline, Lead Copy + 3 Elevated Pillar Cards */}
+            {/* Right Column (8 cols): Restrained Executive Headline + 3 Pillar Cards */}
             <div className="flex flex-col justify-between lg:col-span-8">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -769,30 +785,20 @@ export const Home: React.FC = () => {
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#16BDEB]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#16BDEB]" />
-                  Engineering Excellence · Business Impact
-                </p>
+                <div className="mb-5 h-[2px] w-12 bg-brand-gradient" aria-hidden="true" />
 
-                <h2 className="font-display text-[clamp(1.9rem,3.35vw,3.1rem)] font-bold leading-[1.16] tracking-[-0.03em] text-white">
-                  We partner with ambitious businesses to build{' '}
-                  <span
-                    className="bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(115deg, #2CE0FF 0%, #3B82F6 50%, #8B5CF6 100%)',
-                    }}
-                  >
-                    digital assets that elevate reputation and accelerate growth.
-                  </span>
+                <h2 className="font-display text-[clamp(1.95rem,3.4vw,3.15rem)] font-bold leading-[1.15] tracking-[-0.032em] text-white">
+                  We partner with ambitious businesses to build digital assets that{' '}
+                  <span className="text-brand-gradient-bright">elevate reputation</span>{' '}
+                  and drive measurable growth.
                 </h2>
 
-                <p className="mt-5 max-w-2xl font-sans text-[1.02rem] leading-[1.75] text-slate-300/90 sm:text-[1.1rem]">
-                  We don’t just write code. Every architecture, interface, and workflow we engineer is measured by real commercial outcomes — qualified enquiries, higher conversions, and operational hours returned to your team.
+                <p className="mt-5 max-w-2xl font-sans text-[1rem] leading-[1.75] text-slate-300/85 sm:text-[1.06rem]">
+                  We don’t just write code. Every architecture, interface, and workflow we craft is judged on real commercial outcomes — qualified enquiries, higher conversion rates, and hours returned to your team.
                 </p>
               </motion.div>
 
-              {/* 3 Elevated Glassmorphic Pillar Cards */}
+              {/* 3 Refined Pillar Cards */}
               <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {[
                   {
@@ -802,7 +808,7 @@ export const Home: React.FC = () => {
                     accent: '#16BDEB',
                     body: 'Refined visual hierarchy, considered motion, and modern interfaces that earn customer trust instantly.',
                     icon: (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 20h9" />
                         <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
                       </svg>
@@ -815,7 +821,7 @@ export const Home: React.FC = () => {
                     accent: '#3B82F6',
                     body: 'Production-tested stacks — React, Next.js, Flutter, Node.js, PostgreSQL — never bloated templates.',
                     icon: (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="16 18 22 12 16 6" />
                         <polyline points="8 6 2 12 8 18" />
                       </svg>
@@ -828,7 +834,7 @@ export const Home: React.FC = () => {
                     accent: '#8B5CF6',
                     body: 'Every screen is architected around measurable results across enquiries, sales, and daily operations.',
                     icon: (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
                         <polyline points="16 7 22 7 22 13" />
                       </svg>
@@ -841,9 +847,8 @@ export const Home: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0C1324]/95 p-6 shadow-lg transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/45 hover:bg-[#101A30]"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-bone/10 bg-[#0B1221]/90 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/40 hover:bg-[#101A30]"
                   >
-                    {/* Hover Top Brand Line */}
                     <span
                       className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100"
                       aria-hidden="true"
@@ -852,7 +857,7 @@ export const Home: React.FC = () => {
                     <div>
                       <div className="flex items-center justify-between">
                         <span
-                          className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-[#070B14] transition-colors group-hover:border-[#16BDEB]/40"
+                          className="grid h-9 w-9 place-items-center rounded-xl border border-bone/10 bg-[#070B14] transition-colors group-hover:border-[#16BDEB]/40"
                           style={{ color: pillar.accent }}
                         >
                           {pillar.icon}
@@ -860,10 +865,10 @@ export const Home: React.FC = () => {
                         <span className="font-mono text-[11px] font-medium text-slate-400">{pillar.num}</span>
                       </div>
 
-                      <h3 className="mt-6 font-display text-[1.2rem] font-bold tracking-[-0.02em] text-white">
+                      <h3 className="mt-5 font-display text-[1.12rem] font-bold tracking-[-0.02em] text-white">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2.5 font-sans text-[0.92rem] leading-[1.65] text-slate-300/85">
+                      <p className="mt-2 font-sans text-[0.89rem] leading-[1.65] text-slate-300/80">
                         {pillar.body}
                       </p>
                     </div>
