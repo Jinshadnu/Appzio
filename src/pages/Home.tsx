@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useWebsiteData } from '../context/WebsiteDataContext';
 import { BrowserFrame } from '../components/common/BrowserFrame';
 import { SectionLabel } from '../components/common/SectionLabel';
@@ -312,18 +312,68 @@ const StarSparkle: React.FC = () => (
   </svg>
 );
 
+const heroShowcaseItems = [
+  {
+    slug: 'tephra-ae',
+    label: 'TEPHRA',
+    category: 'Corporate Portal · Dubai, UAE',
+    url: 'tephra.ae',
+    image: '/assets/projects/tephra-preview.png',
+    metric: '99+ Core Web Vitals',
+    accent: '#16BDEB',
+  },
+  {
+    slug: 'bestie-detergents',
+    label: 'Bestie',
+    category: 'FMCG Brand · Kerala, India',
+    url: 'bestiedetergents.com',
+    image: '/assets/projects/bestie-preview.webp',
+    metric: '5.0★ Brand Showcase',
+    accent: '#2364D8',
+  },
+  {
+    slug: 'ghaf-books-media',
+    label: 'Ghaf Books',
+    category: 'E-commerce · India & GCC',
+    url: 'ghafbooksandmedia.com',
+    image: '/assets/projects/ghafbooks-preview.png',
+    metric: 'Instant Search & Checkout',
+    accent: '#6326C5',
+  },
+  {
+    slug: 'primetime-erp',
+    label: 'Prime Time ERP',
+    category: 'Enterprise ERP · Abu Dhabi, UAE',
+    url: 'primetimeerp.appzio.net',
+    image: '/assets/projects/apex-cover.png',
+    metric: 'UAE FTA VAT Compliant',
+    accent: '#16BDEB',
+  },
+];
+
 export const Home: React.FC = () => {
   const { projects } = useWebsiteData();
   const [openCap, setOpenCap] = useState<string>('websites');
   const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
+  const [activeHeroIdx, setActiveHeroIdx] = useState<number>(0);
+  const [heroPaused, setHeroPaused] = useState<boolean>(false);
 
   useEffect(() => {
     document.title = 'APPZIO — Digital Solutions That Move Your Business Forward';
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    if (heroPaused) return;
+    const timer = setInterval(() => {
+      setActiveHeroIdx((prev) => (prev + 1) % heroShowcaseItems.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroPaused]);
+
+  const activeHero = heroShowcaseItems[activeHeroIdx];
   const currentTestimonial = clientTestimonials[activeTestimonial];
-  const totalProjectsCount = Math.max(projects.length, 6);
+  const totalProjectsCount = Math.max(projects.length, 7);
 
   const prevTestimonial = () =>
     setActiveTestimonial((i) => (i === 0 ? clientTestimonials.length - 1 : i - 1));
@@ -333,51 +383,78 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-ink text-bone">
       {/* ══════════════════════════════════════════════════
-          SECTION 1 — HERO (Monumental Display + 3 Floating Browser Frames)
+          SECTION 1 — EXECUTIVE HERO BANNER
       ══════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24">
-        <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden pb-20 pt-28 sm:pt-32 lg:min-h-[92vh] lg:flex lg:items-center lg:pb-24 lg:pt-32">
+        {/* Architectural Grid + Subtle Layered Appzio Brand Lighting */}
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
         <div
-          className="brand-ambient-glow pointer-events-none absolute -right-40 top-10 h-[620px] w-[620px]"
+          className="pointer-events-none absolute -right-32 -top-24 h-[640px] w-[640px] rounded-full opacity-90 blur-[110px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.22), rgba(35,100,216,0.16) 45%, rgba(99,38,197,0.12) 72%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-75 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(99,38,197,0.18), rgba(35,100,216,0.1) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#16BDEB]/30 to-transparent"
           aria-hidden="true"
         />
 
-        <div className="shell relative">
-          {/* Top Eyebrow Row */}
-          <div className="rise flex flex-wrap items-center justify-between gap-4" style={{ '--d': '0ms' } as React.CSSProperties}>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-bone/15 bg-bone/[0.03] px-4 py-2 text-[0.8rem] text-bone/75">
+        <div className="shell relative w-full">
+          {/* Top Executive Status Bar */}
+          <div
+            className="rise mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-bone/10 pb-6 lg:mb-12"
+            style={{ '--d': '0ms' } as React.CSSProperties}
+          >
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-[#16BDEB]/25 bg-[#16BDEB]/[0.06] px-4 py-1.5 text-[0.78rem] font-medium text-bone/90 backdrop-blur-md">
               <span className="live-dot" />
-              Available for new projects — UAE &amp; worldwide
+              Available for new projects — UAE, GCC &amp; worldwide
             </p>
-            <p className="eyebrow hidden text-bone/45 sm:block">
-              Websites · Apps · Software — Est. Kerala
+            <p className="eyebrow hidden text-bone/50 sm:block">
+              Websites · Mobile Apps · ERP &amp; Custom Software — Est. Kerala
             </p>
           </div>
 
-          {/* Monumental Display Headline */}
-          <h1 className="mt-10 max-w-[15ch] text-[clamp(3.1rem,8.8vw,9.4rem)] leading-[0.9] tracking-[-0.055em] sm:mt-14">
-            <span className="rise block" style={{ '--d': '80ms' } as React.CSSProperties}>
-              Digital solutions
-            </span>
-            <span className="rise block" style={{ '--d': '160ms' } as React.CSSProperties}>
-              that move your
-            </span>
-            <span className="rise block" style={{ '--d': '240ms' } as React.CSSProperties}>
-              business{' '}
-              <span className="serif-accent text-brand-gradient-bright pr-2">
-                forward.
-              </span>
-            </span>
-          </h1>
+          {/* Balanced 12-Column Executive Split */}
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column: Positioning, Headline, CTAs & Proof */}
+            <div className="lg:col-span-6">
+              <h1 className="text-[clamp(2.85rem,5.2vw,5.35rem)] leading-[0.95] tracking-[-0.048em] text-bone">
+                <span className="rise block" style={{ '--d': '70ms' } as React.CSSProperties}>
+                  Digital solutions
+                </span>
+                <span className="rise block" style={{ '--d': '140ms' } as React.CSSProperties}>
+                  that move your
+                </span>
+                <span className="rise block" style={{ '--d': '210ms' } as React.CSSProperties}>
+                  business{' '}
+                  <span className="serif-accent text-brand-gradient-bright pr-2">
+                    forward.
+                  </span>
+                </span>
+              </h1>
 
-          {/* Asymmetric Bottom Row: Copy + CTAs (4 cols) & Floating Browser Collage (8 cols) */}
-          <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-            <div className="rise lg:col-span-4" style={{ '--d': '360ms' } as React.CSSProperties}>
-              <p className="max-w-md text-lg leading-relaxed text-bone/70">
-                APPZIO is a design-led engineering studio. We build corporate websites, mobile apps, ERP and custom software for ambitious businesses across the UAE, GCC and India — with the people who write your code on every call.
+              <p
+                className="rise mt-7 max-w-xl text-base leading-relaxed text-bone/70 sm:text-lg"
+                style={{ '--d': '280ms' } as React.CSSProperties}
+              >
+                APPZIO is a design-led software engineering studio. We architect high-converting corporate websites, mobile applications, e-commerce platforms, and custom ERP systems — with senior engineers on every call.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-3">
+              {/* Signature CTA Row */}
+              <div
+                className="rise mt-9 flex flex-wrap items-center gap-3.5"
+                style={{ '--d': '350ms' } as React.CSSProperties}
+              >
                 <Link to="/contact" className="btn btn-primary">
                   <span>Start a project</span>
                   <span className="btn-dot">
@@ -385,59 +462,137 @@ export const Home: React.FC = () => {
                   </span>
                 </Link>
                 <Link to="/portfolio" className="btn btn-ghost">
-                  <span>See our work</span>
+                  <span>Explore our work</span>
                   <span className="btn-dot">
                     <ArrowRightIcon />
                   </span>
                 </Link>
               </div>
+
+              {/* Executive Credibility Metrics Strip */}
+              <div
+                className="rise mt-12 grid grid-cols-3 gap-5 border-t border-bone/10 pt-7 sm:gap-8"
+                style={{ '--d': '420ms' } as React.CSSProperties}
+              >
+                <div>
+                  <p className="font-display text-lg font-semibold tracking-tight text-bone sm:text-2xl">
+                    UAE · GCC
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/45 sm:text-[11px]">
+                    &amp; India delivery
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-lg font-semibold tracking-tight text-[#16BDEB] sm:text-2xl">
+                    100%
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/45 sm:text-[11px]">
+                    Code &amp; IP ownership
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-lg font-semibold tracking-tight text-bone sm:text-2xl">
+                    &lt; 24 hrs
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/45 sm:text-[11px]">
+                    Lead engineer reply
+                  </p>
+                </div>
+              </div>
             </div>
 
-            {/* 3 Staggered Floating Browser Frames */}
-            <div className="relative lg:col-span-8">
-              <div className="relative mx-auto h-[300px] max-w-3xl sm:h-[420px] lg:-mt-4 lg:h-[480px]">
-                {/* Left Back Frame */}
-                <div
-                  className="rise absolute left-0 top-12 w-[62%] sm:w-[56%]"
-                  style={{ '--d': '460ms' } as React.CSSProperties}
-                >
-                  <div className="float" style={{ '--r': '-2.5deg', '--fd': '0s' } as React.CSSProperties}>
-                    <BrowserFrame
-                      url="mikhaelgold.com"
-                      src="/assets/projects/mikhaelgold-preview.png"
-                      alt="Mikhael Gold & Diamonds luxury jewellery website homepage"
-                      priority
-                    />
+            {/* Right Column: Interactive Executive Showcase Stage */}
+            <div
+              className="rise relative lg:col-span-6"
+              style={{ '--d': '300ms' } as React.CSSProperties}
+              onMouseEnter={() => setHeroPaused(true)}
+              onMouseLeave={() => setHeroPaused(false)}
+            >
+              {/* Luminous Border Wrapper */}
+              <div className="relative rounded-[26px] border border-bone/12 bg-gradient-to-b from-ink-2/95 via-ink-2/85 to-ink/95 p-3 shadow-[0_35px_90px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
+                {/* Top Stage Meta Header */}
+                <div className="mb-3 flex items-center justify-between px-2 pt-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#16BDEB]" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">
+                      Featured Production Work
+                    </span>
                   </div>
+                  <span className="rounded-full border border-[#16BDEB]/25 bg-[#16BDEB]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#16BDEB]">
+                    {activeHero.metric}
+                  </span>
                 </div>
 
-                {/* Right Top Frame */}
-                <div
-                  className="rise absolute right-0 top-0 z-10 w-[58%]"
-                  style={{ '--d': '560ms' } as React.CSSProperties}
+                {/* Animated Browser Preview */}
+                <Link
+                  to={`/portfolio/${activeHero.slug}`}
+                  aria-label={`View ${activeHero.label} case study`}
+                  className="group block overflow-hidden rounded-2xl"
                 >
-                  <div className="float" style={{ '--r': '2.5deg', '--fd': '-3s' } as React.CSSProperties}>
-                    <BrowserFrame
-                      url="tephra.ae"
-                      src="/assets/projects/tephra-preview.png"
-                      alt="TEPHRA Electro Mechanical Contracting corporate website homepage"
-                      priority
-                    />
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeHero.slug}
+                      initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      className="img-zoom"
+                    >
+                      <BrowserFrame
+                        url={activeHero.url}
+                        src={activeHero.image}
+                        alt={`${activeHero.label} — ${activeHero.category}`}
+                        aspect="aspect-[16/10]"
+                        priority
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </Link>
+
+                {/* Active Project Caption Bar */}
+                <div className="mt-4 flex items-center justify-between gap-4 px-2">
+                  <div>
+                    <p className="font-display text-lg font-semibold text-bone">
+                      {activeHero.label}
+                    </p>
+                    <p className="text-xs text-bone/55">{activeHero.category}</p>
                   </div>
+                  <Link
+                    to={`/portfolio/${activeHero.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-bone/15 bg-bone/[0.04] px-3.5 py-1.5 text-xs font-medium text-bone transition-colors hover:border-[#16BDEB]/60 hover:text-[#16BDEB]"
+                  >
+                    <span>Case study</span>
+                    <ArrowUpRightIcon size={13} />
+                  </Link>
                 </div>
 
-                {/* Center Bottom Front Frame */}
-                <div
-                  className="rise absolute bottom-0 left-[18%] z-20 w-[60%] sm:left-[22%] sm:w-[54%]"
-                  style={{ '--d': '680ms' } as React.CSSProperties}
-                >
-                  <div className="float" style={{ '--r': '-1deg', '--fd': '-5.5s' } as React.CSSProperties}>
-                    <BrowserFrame
-                      url="ghafbooksandmedia.com"
-                      src="/assets/projects/ghafbooks-preview.png"
-                      alt="Ghaf Books & Media online bookstore homepage"
-                    />
-                  </div>
+                {/* Interactive Switcher Pills */}
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-bone/10 pt-3.5 sm:grid-cols-4">
+                  {heroShowcaseItems.map((item, idx) => {
+                    const isActive = idx === activeHeroIdx;
+                    return (
+                      <button
+                        key={item.slug}
+                        type="button"
+                        onClick={() => setActiveHeroIdx(idx)}
+                        className={`relative overflow-hidden rounded-xl px-3 py-2 text-left transition-all ${
+                          isActive
+                            ? 'bg-bone/10 text-bone'
+                            : 'bg-transparent text-bone/50 hover:bg-bone/[0.04] hover:text-bone/80'
+                        }`}
+                      >
+                        <span className="block font-mono text-[9px] uppercase tracking-widest text-[#16BDEB]">
+                          0{idx + 1}
+                        </span>
+                        <span className="mt-0.5 block truncate font-display text-xs font-medium">
+                          {item.label}
+                        </span>
+                        {isActive && (
+                          <span className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-gradient" />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
