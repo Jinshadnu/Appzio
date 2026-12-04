@@ -17,11 +17,24 @@ const marqueeClients = [
   { name: 'Carepoint Auto Hub', italic: false },
 ];
 
-const capabilities = [
+interface CapabilityItem {
+  id: string;
+  num: string;
+  category: string;
+  title: string;
+  shortTag: string;
+  description: string;
+  deliverables: string[];
+  stack: string[];
+}
+
+const capabilities: CapabilityItem[] = [
   {
     id: 'websites',
     num: '01',
+    category: 'Digital Presence',
     title: 'Corporate websites',
+    shortTag: 'Portals · Landing Pages · Technical SEO',
     description:
       'Corporate portals, business websites and high-converting landing pages, designed around your positioning and engineered for speed, structured SEO and flawless responsiveness from phone to ultra-wide.',
     deliverables: [
@@ -30,11 +43,14 @@ const capabilities = [
       'Sub-second edge delivery',
       'WhatsApp & CRM lead routing',
     ],
+    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
     id: 'ecommerce',
     num: '02',
+    category: 'Digital Commerce',
     title: 'E-commerce platforms',
+    shortTag: 'Storefronts · Payment Gateways · Checkout',
     description:
       'Modern commerce built for discovery and conversion: instant product search, catalogue filtering, abandoned-cart recovery, localised currencies and secure Stripe, Razorpay or GCC gateway checkout.',
     deliverables: [
@@ -43,11 +59,14 @@ const capabilities = [
       'Express mobile checkout flows',
       'Live inventory & courier sync',
     ],
+    stack: ['Next.js Commerce', 'Stripe', 'Razorpay', 'PostgreSQL'],
   },
   {
     id: 'mobile',
     num: '03',
+    category: 'Mobile Products',
     title: 'Mobile applications',
+    shortTag: 'iOS · Android · Flutter & Native',
     description:
       'From wireframe to App Store and Play Store, we craft tactile mobile products in Flutter and native SDKs: 60fps interactions, offline-first caching, biometric auth and real-time push pipelines.',
     deliverables: [
@@ -56,11 +75,14 @@ const capabilities = [
       'Biometric auth & push pipelines',
       'Store review & publishing handled',
     ],
+    stack: ['Flutter', 'Dart', 'Swift', 'Kotlin', 'Firebase'],
   },
   {
     id: 'software',
     num: '04',
+    category: 'Cloud Engineering',
     title: 'Custom software',
+    shortTag: 'SaaS · Portals · Admin Consoles',
     description:
       'Off-the-shelf software forces compromise. We build customer portals, internal consoles and data dashboards around your exact operational logic with 100% source code and IP ownership.',
     deliverables: [
@@ -69,11 +91,14 @@ const capabilities = [
       'REST & GraphQL microservices',
       'Full IP & source code handover',
     ],
+    stack: ['Node.js', 'PHP / Laravel', 'PostgreSQL', 'Redis'],
   },
   {
     id: 'erp',
     num: '05',
+    category: 'Business Operations',
     title: 'ERP, billing & POS',
+    shortTag: 'UAE VAT · ZATCA · GST · Multi-Branch',
     description:
       'Replace fragmented spreadsheets with one source of truth. Multi-branch inventory, POS terminals, supplier purchase orders and real-time financial reporting — compliant with UAE FTA, ZATCA and Indian GST.',
     deliverables: [
@@ -82,11 +107,14 @@ const capabilities = [
       'Multi-branch stock reconciliation',
       'PDF & WhatsApp invoice dispatch',
     ],
+    stack: ['React', 'Electron', 'PostgreSQL', 'ESC/POS'],
   },
   {
     id: 'desktop',
     num: '06',
+    category: 'Workstation Apps',
     title: 'Desktop applications',
+    shortTag: 'Windows · macOS · Offline-Ready',
     description:
       'For mission-critical processes that need deep OS access, peripheral integration and zero reliance on cloud latency, we engineer desktop software for Windows and macOS with automatic cloud sync.',
     deliverables: [
@@ -95,11 +123,14 @@ const capabilities = [
       'Offline-ready embedded databases',
       'Automatic background cloud sync',
     ],
+    stack: ['Electron', 'Flutter Desktop', 'SQLite', 'Node.js'],
   },
   {
     id: 'automation',
     num: '07',
+    category: 'Workflow Sync',
     title: 'Automation & integrations',
+    shortTag: 'WhatsApp Cloud API · CRM · Webhooks',
     description:
       'Data pipelines, automated WhatsApp customer updates, CRM sync bridges and audit bots that run around the clock — saving hundreds of team hours every month.',
     deliverables: [
@@ -108,11 +139,14 @@ const capabilities = [
       'Automated document generation',
       'Executive KPI & alert telemetry',
     ],
+    stack: ['Webhooks', 'REST APIs', 'Python', 'Serverless'],
   },
   {
     id: 'redesign',
     num: '08',
+    category: 'Performance & Care',
     title: 'Redesign & maintenance',
+    shortTag: 'UI/UX Overhaul · Speed · SLA Support',
     description:
       'We audit, re-architect and modernise legacy websites to current standards, then keep them healthy with Core Web Vitals tuning, security patches and zero-downtime migrations.',
     deliverables: [
@@ -121,8 +155,78 @@ const capabilities = [
       'Zero-downtime server migrations',
       'Proactive SLA-backed support',
     ],
+    stack: ['React', 'Vite', 'Cloudflare', 'CI/CD'],
   },
 ];
+
+const CapabilityIcon: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 'websites':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      );
+    case 'ecommerce':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+      );
+    case 'mobile':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+          <path d="M12 18h.01" />
+        </svg>
+      );
+    case 'software':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="7" height="9" x="3" y="3" rx="1" />
+          <rect width="7" height="5" x="14" y="3" rx="1" />
+          <rect width="7" height="9" x="14" y="12" rx="1" />
+          <rect width="7" height="5" x="3" y="16" rx="1" />
+        </svg>
+      );
+    case 'erp':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+          <path d="M8 7h8" />
+          <path d="M8 11h8" />
+          <path d="M8 15h5" />
+        </svg>
+      );
+    case 'desktop':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" y2="21" />
+          <line x1="12" x2="12" y1="17" y2="21" />
+        </svg>
+      );
+    case 'automation':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="8" height="8" x="3" y="3" rx="2" />
+          <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+          <rect width="8" height="8" x="13" y="13" rx="2" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
+  }
+};
 
 const processSteps = [
   {
@@ -313,68 +417,17 @@ const StarSparkle: React.FC = () => (
   </svg>
 );
 
-const heroShowcaseItems = [
-  {
-    slug: 'tephra-ae',
-    label: 'TEPHRA',
-    category: 'Corporate Portal · Dubai, UAE',
-    url: 'tephra.ae',
-    image: '/assets/projects/tephra-preview.png',
-    metric: '99+ Core Web Vitals',
-    accent: '#16BDEB',
-  },
-  {
-    slug: 'bestie-detergents',
-    label: 'Bestie',
-    category: 'FMCG Brand · Kerala, India',
-    url: 'bestiedetergents.com',
-    image: '/assets/projects/bestie-hero.jpg',
-    metric: '5.0★ Brand Showcase',
-    accent: '#2364D8',
-    objectPosition: 'object-center',
-  },
-  {
-    slug: 'ghaf-books-media',
-    label: 'Ghaf Books',
-    category: 'E-commerce · India & GCC',
-    url: 'ghafbooksandmedia.com',
-    image: '/assets/projects/ghafbooks-hero.png',
-    metric: 'Instant Search & Checkout',
-    accent: '#6326C5',
-    objectPosition: 'object-center',
-  },
-  {
-    slug: 'primetime-erp',
-    label: 'Prime Time ERP',
-    category: 'Enterprise ERP · Abu Dhabi, UAE',
-    url: 'primetimeerp.appzio.net',
-    image: '/assets/projects/apex-cover.png',
-    metric: 'UAE FTA VAT Compliant',
-    accent: '#16BDEB',
-  },
-];
 
 export const Home: React.FC = () => {
   const { projects } = useWebsiteData();
   const [openCap, setOpenCap] = useState<string>('websites');
   const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
-  const [activeHeroIdx, setActiveHeroIdx] = useState<number>(0);
-  const [heroPaused, setHeroPaused] = useState<boolean>(false);
 
   useEffect(() => {
     document.title = 'APPZIO — Digital Solutions That Move Your Business Forward';
     window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => {
-    if (heroPaused) return;
-    const timer = setInterval(() => {
-      setActiveHeroIdx((prev) => (prev + 1) % heroShowcaseItems.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [heroPaused]);
-
-  const activeHero = heroShowcaseItems[activeHeroIdx];
   const currentTestimonial = clientTestimonials[activeTestimonial];
   const totalProjectsCount = Math.max(projects.length, 7);
 
@@ -396,7 +449,7 @@ export const Home: React.FC = () => {
             alt=""
             loading="eager"
             decoding="async"
-            className="h-full w-full scale-[1.02] object-cover object-center opacity-[0.44] saturate-[1.08]"
+            className="h-full w-full scale-[1.02] object-cover object-center opacity-[0.62] saturate-[1.05]"
           />
 
           {/* 2. Calibrated Horizontal Transparency Gradient (Crisp left text contrast + visible center/right studio depth) */}
@@ -404,7 +457,7 @@ export const Home: React.FC = () => {
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(95deg, rgba(7,11,20,0.90) 0%, rgba(7,11,20,0.74) 38%, rgba(7,11,20,0.52) 66%, rgba(7,11,20,0.80) 100%)',
+                'linear-gradient(90deg, rgba(7,11,20,0.96) 0%, rgba(7,11,20,0.86) 34%, rgba(7,11,20,0.45) 62%, rgba(7,11,20,0.30) 100%)',
             }}
           />
 
@@ -456,10 +509,9 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          {/* Balanced 12-Column Executive Split */}
+          {/* Editorial Left-Aligned Hero Content */}
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left Column: Positioning, Headline, CTAs & Proof */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7 xl:col-span-6">
               <h1 className="text-[clamp(2.85rem,5.2vw,5.35rem)] leading-[0.95] tracking-[-0.048em] text-bone">
                 <span className="rise block" style={{ '--d': '70ms' } as React.CSSProperties}>
                   Digital solutions
@@ -533,102 +585,28 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Interactive Executive Showcase Stage */}
-            <div
-              className="rise relative lg:col-span-6"
-              style={{ '--d': '300ms' } as React.CSSProperties}
-              onMouseEnter={() => setHeroPaused(true)}
-              onMouseLeave={() => setHeroPaused(false)}
-            >
-              {/* Luminous Border Wrapper */}
-              <div className="relative rounded-[26px] border border-bone/12 bg-gradient-to-b from-ink-2/95 via-ink-2/85 to-ink/95 p-3 shadow-[0_35px_90px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
-                {/* Top Stage Meta Header */}
-                <div className="mb-3 flex items-center justify-between px-2 pt-1">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#16BDEB]" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">
-                      Featured Production Work
-                    </span>
-                  </div>
-                  <span className="rounded-full border border-[#16BDEB]/25 bg-[#16BDEB]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#16BDEB]">
-                    {activeHero.metric}
-                  </span>
-                </div>
+          </div>
 
-                {/* Animated Browser Preview */}
-                <Link
-                  to={`/portfolio/${activeHero.slug}`}
-                  aria-label={`View ${activeHero.label} case study`}
-                  className="group block overflow-hidden rounded-2xl"
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeHero.slug}
-                      initial={{ opacity: 0, y: 10, scale: 0.99 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.99 }}
-                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                      className="img-zoom"
-                    >
-                      <BrowserFrame
-                        url={activeHero.url}
-                        src={activeHero.image}
-                        alt={`${activeHero.label} — ${activeHero.category}`}
-                        aspect="aspect-[16/10]"
-                        objectPosition={activeHero.objectPosition || 'object-top'}
-                        priority
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </Link>
-
-                {/* Active Project Caption Bar */}
-                <div className="mt-4 flex items-center justify-between gap-4 px-2">
-                  <div>
-                    <p className="font-display text-lg font-semibold text-bone">
-                      {activeHero.label}
-                    </p>
-                    <p className="text-xs text-bone/55">{activeHero.category}</p>
-                  </div>
-                  <Link
-                    to={`/portfolio/${activeHero.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-bone/15 bg-bone/[0.04] px-3.5 py-1.5 text-xs font-medium text-bone transition-colors hover:border-[#16BDEB]/60 hover:text-[#16BDEB]"
+          {/* Trusted-By Client Row (Hero Footer) */}
+          <div
+            className="rise mt-14 flex flex-col gap-5 border-t border-bone/12 pt-7 lg:mt-16 lg:flex-row lg:items-center lg:gap-10"
+            style={{ '--d': '480ms' } as React.CSSProperties}
+          >
+            <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-bone/50">
+              Trusted by businesses across UAE &amp; India
+            </p>
+            <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              {['TEPHRA', 'Ghaf Books & Media', 'Bestie Detergents', 'Prime Time', 'Mikhael Gold', 'Carepoint Auto Hub'].map(
+                (name) => (
+                  <li
+                    key={name}
+                    className="font-display text-[0.95rem] font-semibold tracking-tight text-bone/60 transition-colors hover:text-[#16BDEB]"
                   >
-                    <span>Case study</span>
-                    <ArrowUpRightIcon size={13} />
-                  </Link>
-                </div>
-
-                {/* Interactive Switcher Pills */}
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-bone/10 pt-3.5 sm:grid-cols-4">
-                  {heroShowcaseItems.map((item, idx) => {
-                    const isActive = idx === activeHeroIdx;
-                    return (
-                      <button
-                        key={item.slug}
-                        type="button"
-                        onClick={() => setActiveHeroIdx(idx)}
-                        className={`relative overflow-hidden rounded-xl px-3 py-2 text-left transition-all ${
-                          isActive
-                            ? 'bg-bone/10 text-bone'
-                            : 'bg-transparent text-bone/50 hover:bg-bone/[0.04] hover:text-bone/80'
-                        }`}
-                      >
-                        <span className="block font-mono text-[9px] uppercase tracking-widest text-[#16BDEB]">
-                          0{idx + 1}
-                        </span>
-                        <span className="mt-0.5 block truncate font-display text-xs font-medium">
-                          {item.label}
-                        </span>
-                        {isActive && (
-                          <span className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-gradient" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+                    {name}
+                  </li>
+                )
+              )}
+            </ul>
           </div>
         </div>
       </section>
@@ -843,85 +821,219 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 4 — 02 CAPABILITIES (Light Paper Band + Interactive Accordion)
+          SECTION 4 — 02 CAPABILITIES (Executive Light Band + Architectural Cards)
       ══════════════════════════════════════════════════ */}
-      <section aria-labelledby="services-heading" className="bg-paper py-24 text-ink sm:py-32">
-        <div className="shell grid gap-14 lg:grid-cols-12">
+      <section
+        aria-labelledby="services-heading"
+        className="relative overflow-hidden bg-[#F5F8FD] py-24 text-ink sm:py-32"
+      >
+        {/* Subtle Light Architectural Glow & Hairline Grid */}
+        <div
+          className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full opacity-70 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.12), rgba(35,100,216,0.08) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-32 bottom-0 h-[440px] w-[440px] rounded-full opacity-60 blur-[110px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(99,38,197,0.09), rgba(35,100,216,0.05) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="shell relative grid gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Sticky Executive Column (4 cols) */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <SectionLabel index="02" label="Capabilities" tone="light" />
-              <h2 id="services-heading" className="mt-6 text-[clamp(2.6rem,5vw,4.8rem)] leading-[0.96] text-ink">
+
+              <h2
+                id="services-heading"
+                className="mt-6 font-display text-[clamp(2.35rem,4.1vw,3.65rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#070B14]"
+              >
                 Everything you need to{' '}
-                <span className="serif-accent text-brand-gradient">grow</span> online.
+                <span className="text-brand-gradient">grow online.</span>
               </h2>
-              <p className="mt-6 max-w-sm text-ink/65">
-                From your first impression to the systems running behind the counter — one team, one standard of craft.
+
+              <p className="mt-5 max-w-sm font-sans text-[1.02rem] leading-[1.7] text-slate-600">
+                From your first impression to the mission-critical systems running behind the counter — one team, one standard of craft.
               </p>
-              <Link to="/services" className="btn btn-dark mt-9">
-                <span>Explore services</span>
+
+              <Link to="/services" className="btn btn-primary mt-8">
+                <span>Explore all services</span>
                 <span className="btn-dot">
                   <ArrowUpRightIcon />
                 </span>
               </Link>
+
+              {/* Executive Discipline Summary Box */}
+              <div className="mt-10 hidden rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-[0_12px_35px_-15px_rgba(15,23,42,0.08)] backdrop-blur-sm lg:block">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2364D8]">
+                  Full-Stack Delivery
+                </p>
+                <div className="mt-3.5 grid grid-cols-2 gap-4 border-t border-slate-100 pt-3.5">
+                  <div>
+                    <p className="font-display text-xl font-bold text-[#070B14]">08</p>
+                    <p className="text-xs text-slate-500">Core disciplines</p>
+                  </div>
+                  <div>
+                    <p className="font-display text-xl font-bold text-[#2364D8]">100%</p>
+                    <p className="text-xs text-slate-500">Bespoke engineered</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
+          {/* Right Interactive Architectural Capability Cards (8 cols) */}
           <div className="lg:col-span-8">
-            <ul className="border-t hairline-dark">
+            <ul className="space-y-3">
               {capabilities.map((cap) => {
                 const isOpen = openCap === cap.id;
                 return (
-                  <li key={cap.id} className="border-b hairline-dark">
+                  <li
+                    key={cap.id}
+                    className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${
+                      isOpen
+                        ? 'border-[#2364D8]/35 bg-white shadow-[0_22px_50px_-15px_rgba(35,100,216,0.14)]'
+                        : 'border-slate-200/90 bg-white/85 hover:border-[#2364D8]/30 hover:bg-white hover:shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)]'
+                    }`}
+                  >
+                    {/* Active Brand Gradient Top Strip */}
+                    {isOpen && (
+                      <span
+                        className="absolute inset-x-0 top-0 h-[3px] bg-brand-gradient"
+                        aria-hidden="true"
+                      />
+                    )}
+
                     <h3 className="m-0">
                       <button
                         type="button"
                         onClick={() => setOpenCap(isOpen ? '' : cap.id)}
                         aria-expanded={isOpen}
                         aria-controls={`svc-panel-${cap.id}`}
-                        className="group grid w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[4.5rem_1fr_auto] sm:py-7"
+                        className="group flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7 sm:py-6"
                       >
-                        <span className="font-mono text-xs text-[#2364D8] font-medium">
-                          {cap.num}
-                        </span>
-                        <span className="font-display text-[clamp(1.6rem,3.2vw,2.75rem)] leading-none tracking-[-0.035em] text-ink transition-transform duration-500 ease-out group-hover:translate-x-2">
-                          {cap.title}
-                        </span>
+                        <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+                          {/* Icon Tile */}
+                          <span
+                            className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition-all duration-300 ${
+                              isOpen
+                                ? 'border-transparent bg-brand-gradient text-white shadow-sm'
+                                : 'border-slate-200/80 bg-[#F5F8FD] text-[#2364D8] group-hover:border-[#2364D8]/35 group-hover:bg-blue-50'
+                            }`}
+                          >
+                            <CapabilityIcon id={cap.id} />
+                          </span>
+
+                          {/* Number, Title & Micro Discipline Tag */}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono text-[11px] font-semibold tracking-wider text-[#2364D8]">
+                                {cap.num}
+                              </span>
+                              <span className="h-1 w-1 rounded-full bg-slate-300" />
+                              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500">
+                                {cap.category}
+                              </span>
+                            </div>
+
+                            <span className="mt-0.5 block truncate font-display text-[1.25rem] font-bold tracking-[-0.025em] text-[#070B14] transition-colors group-hover:text-[#2364D8] sm:text-[1.6rem]">
+                              {cap.title}
+                            </span>
+
+                            {!isOpen && (
+                              <span className="mt-0.5 hidden truncate font-sans text-xs text-slate-500 sm:block">
+                                {cap.shortTag}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Expand/Collapse Toggle Circle */}
                         <span
-                          className={`grid h-11 w-11 place-items-center rounded-full border transition-all duration-500 ${
+                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-400 ${
                             isOpen
-                              ? 'rotate-45 border-[#2364D8] bg-brand-gradient text-white'
-                              : 'border-ink/20 text-ink group-hover:border-[#2364D8] group-hover:text-[#2364D8]'
+                              ? 'rotate-45 border-transparent bg-brand-gradient text-white shadow-sm'
+                              : 'border-slate-200 bg-slate-50/80 text-slate-600 group-hover:border-[#2364D8]/40 group-hover:bg-blue-50 group-hover:text-[#2364D8]'
                           }`}
                         >
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                             <path d="M12 5v14M5 12h14" />
                           </svg>
                         </span>
                       </button>
                     </h3>
 
-                    {isOpen && (
-                      <div
-                        id={`svc-panel-${cap.id}`}
-                        role="region"
-                        aria-label={cap.title}
-                        className="pb-9 sm:pl-[4.5rem]"
-                      >
-                        <div className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
-                          <p className="max-w-xl text-[1.02rem] leading-relaxed text-ink/70">
-                            {cap.description}
-                          </p>
-                          <ul className="grid gap-2.5 text-[0.94rem] text-ink/80">
-                            {cap.deliverables.map((item) => (
-                              <li key={item} className="flex items-start gap-3">
-                                <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2364D8]" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={`svc-panel-${cap.id}`}
+                          role="region"
+                          aria-label={cap.title}
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 pb-6 sm:px-7 sm:pb-7">
+                            <div className="grid gap-6 rounded-xl border border-slate-200/75 bg-[#F7F9FD] p-5 sm:p-6 md:grid-cols-[1.25fr_1fr]">
+                              {/* Overview + Tech Pills + Action */}
+                              <div className="flex flex-col justify-between gap-5">
+                                <div>
+                                  <p className="font-sans text-[0.96rem] leading-[1.7] text-slate-600">
+                                    {cap.description}
+                                  </p>
+                                  <div className="mt-4 flex flex-wrap gap-1.5">
+                                    {cap.stack.map((tech) => (
+                                      <span
+                                        key={tech}
+                                        className="rounded-md border border-slate-200/90 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700"
+                                      >
+                                        {tech}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <Link
+                                  to="/contact"
+                                  className="inline-flex w-fit items-center gap-1.5 font-sans text-xs font-semibold text-[#2364D8] transition-colors hover:text-[#6326C5]"
+                                >
+                                  <span>Discuss {cap.title.toLowerCase()}</span>
+                                  <ArrowUpRightIcon size={14} />
+                                </Link>
+                              </div>
+
+                              {/* Deliverables Checklist */}
+                              <div className="border-t border-slate-200/75 pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                                <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                                  Key Deliverables
+                                </p>
+                                <ul className="grid gap-2.5 font-sans text-[0.92rem] text-slate-700">
+                                  {cap.deliverables.map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5">
+                                      <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-blue-100 text-[#2364D8]">
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                          <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                      </span>
+                                      <span className="leading-snug">{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </li>
                 );
               })}
