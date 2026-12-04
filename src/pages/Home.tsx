@@ -1533,74 +1533,256 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 8 — 06 WHY APPZIO (Asymmetric Bento Grid)
+          SECTION 8 — 06 WHY APPZIO (Architectural Dark-Navy Bento Grid)
       ══════════════════════════════════════════════════ */}
-      <section aria-labelledby="why-heading" className="py-24 sm:py-32">
-        <div className="shell">
-          <SectionLabel index="06" label="Why APPZIO" />
-          <h2 id="why-heading" className="mt-6 max-w-4xl text-[clamp(2.6rem,5.4vw,5rem)] leading-[0.96]">
-            A partner, not a{' '}
-            <span className="serif-accent text-brand-gradient-bright">vendor.</span>
-          </h2>
+      <section aria-labelledby="why-heading" className="relative overflow-hidden py-24 sm:py-32">
+        {/* Subtle Ambient Cyan/Purple Lighting */}
+        <div
+          className="pointer-events-none absolute -left-32 top-24 h-[520px] w-[520px] rounded-full opacity-50 blur-[140px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.16), rgba(35,100,216,0.10) 50%, rgba(99,38,197,0.08) 75%, transparent)',
+          }}
+          aria-hidden="true"
+        />
 
-          <div className="mt-16 grid gap-4 md:grid-cols-6">
-            {/* Hero Brand Gradient Card (100% Ownership) */}
-            <div
-              className="relative overflow-hidden rounded-3xl p-8 text-white sm:p-10 md:col-span-3 md:row-span-2"
-              style={{
-                background: 'linear-gradient(135deg, #16BDEB 0%, #2364D8 52%, #6326C5 100%)',
-              }}
+        <div className="shell relative">
+          {/* Header Row */}
+          <div className="grid items-end gap-8 border-b border-bone/10 pb-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <SectionLabel index="06" label="Why APPZIO" />
+              <h2
+                id="why-heading"
+                className="mt-5 font-display text-[clamp(2.35rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white"
+              >
+                A partner, not a{' '}
+                <span className="text-brand-gradient-bright">vendor.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end lg:text-right">
+              <p className="max-w-md font-sans text-[0.98rem] leading-relaxed text-slate-300/85">
+                Senior engineering rigor, complete intellectual property ownership, and deep UAE &amp; India business fluency — built for lasting partnerships.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2CE0FF] transition-colors hover:text-white"
+              >
+                <span>Start a partnership</span>
+                <ArrowUpRightIcon size={14} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Architectural Bento Grid */}
+          <div className="mt-12 grid gap-4 md:grid-cols-6">
+            {/* Flagship Card 01: 100% Code & IP Ownership (3 cols, 2 rows) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-[#16BDEB]/30 bg-gradient-to-br from-[#0E1830] via-[#0B1222] to-[#12102C] p-8 shadow-[0_28px_80px_-24px_rgba(22,189,235,0.22)] sm:p-10 md:col-span-3 md:row-span-2"
             >
-              <p className="font-display text-[clamp(5rem,12vw,10rem)] leading-[0.8] tracking-[-0.06em]">
-                100%
-              </p>
-              <p className="mt-10 font-display text-3xl tracking-tight">
-                100% code &amp; IP ownership
-              </p>
-              <p className="mt-3 max-w-sm text-white/85">
-                On final settlement you own every line of code, design file and infrastructure credential. No lock-in, no royalties.
-              </p>
-            </div>
+              {/* Subtle Inner Grid & Corner Brand Aura */}
+              <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+              <div
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-75 blur-[90px] transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(closest-side, rgba(22,189,235,0.32), rgba(35,100,216,0.22) 50%, rgba(99,38,197,0.18) 80%, transparent)',
+                }}
+                aria-hidden="true"
+              />
+              <span className="absolute inset-x-0 top-0 h-[3px] bg-brand-gradient" aria-hidden="true" />
 
-            <div className="rounded-3xl border border-bone/10 bg-ink-2 p-8 transition-colors duration-500 hover:border-[#16BDEB]/40 md:col-span-3">
-              <span className="font-mono text-xs text-[#16BDEB]">02</span>
-              <p className="mt-8 font-display text-2xl tracking-tight">
-                Talk to the people building it
-              </p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/60">
-                You work directly with senior engineers and designers — not account managers relaying messages.
-              </p>
-            </div>
+              {/* Top Meta Row */}
+              <div className="relative flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#16BDEB]/30 bg-[#16BDEB]/10 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2CE0FF]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2CE0FF]" />
+                  01 · Full IP Ownership
+                </span>
+                <span className="grid h-10 w-10 place-items-center rounded-xl border border-bone/12 bg-ink/80 text-[#2CE0FF]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+              </div>
 
-            <div className="rounded-3xl border border-bone/10 bg-ink-2 p-8 transition-colors duration-500 hover:border-[#2364D8]/50 md:col-span-3">
-              <span className="font-mono text-xs text-[#16BDEB]">03</span>
-              <p className="mt-8 font-display text-2xl tracking-tight">
-                Built for the region
-              </p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/60">
-                UAE FTA and Saudi ZATCA VAT, Indian GST, bilingual Arabic/English interfaces and local hosting are familiar ground.
-              </p>
-            </div>
+              {/* Monumental Gradient Metric */}
+              <div className="relative my-8 sm:my-10">
+                <p className="font-display text-[clamp(4.5rem,9vw,7.5rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-brand-gradient-bright">
+                  100%
+                </p>
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
+                  Code &amp; IP Ownership
+                </h3>
+                <p className="mt-3 max-w-md font-sans text-[0.98rem] leading-[1.7] text-slate-300/90">
+                  Upon final settlement, you own every repository, design system, and infrastructure credential. Zero vendor lock-in, zero recurring license royalties.
+                </p>
+              </div>
 
-            <div className="rounded-3xl border border-bone/10 bg-ink-2 p-8 transition-colors duration-500 hover:border-[#6326C5]/50 md:col-span-2">
-              <span className="font-mono text-xs text-[#16BDEB]">04</span>
-              <p className="mt-8 font-display text-2xl tracking-tight">
-                Support that outlasts launch
-              </p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/60">
-                Monitoring, backups, security patches and an engineer on call — so the product keeps performing after go-live.
-              </p>
-            </div>
+              {/* Bottom Handover Guarantees */}
+              <div className="relative grid grid-cols-1 gap-2.5 border-t border-bone/12 pt-5 sm:grid-cols-3">
+                {['Git Source Repos', 'Figma Design Files', 'Cloud Credentials'].map((item) => (
+                  <div key={item} className="flex items-center gap-2 font-mono text-[11px] text-slate-200">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16BDEB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
-            <div className="rounded-3xl border border-bone/10 bg-ink-2 p-8 transition-colors duration-500 hover:border-[#16BDEB]/40 md:col-span-4">
-              <span className="font-mono text-xs text-[#16BDEB]">05</span>
-              <p className="mt-8 font-display text-2xl tracking-tight">
-                No templates, ever
-              </p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/60">
-                Every interface is designed around your operations and brand, then built on modern, maintainable stacks.
-              </p>
-            </div>
+            {/* Card 02: Direct Senior Access */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-bone/12 bg-[#0C1324]/95 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/45 hover:bg-[#101A30] md:col-span-3"
+            >
+              <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-[#070B14] text-[#16BDEB]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2CE0FF]">
+                    Direct Engineer Access
+                  </span>
+                </div>
+                <span className="font-mono text-xs text-slate-400">02</span>
+              </div>
+
+              <div className="mt-7">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
+                  Talk directly to the builders
+                </h3>
+                <p className="mt-2.5 font-sans text-[0.94rem] leading-[1.68] text-slate-300/85">
+                  Collaborate directly with the senior engineers and UI/UX architects writing your code — never middlemen relaying watered-down requirements.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 03: Built for the Region */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-bone/12 bg-[#0C1324]/95 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#2364D8]/55 hover:bg-[#101A30] md:col-span-3"
+            >
+              <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-[#070B14] text-[#3B82F6]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M2 12h20" />
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3B82F6]">
+                    GCC &amp; India Compliance
+                  </span>
+                </div>
+                <span className="font-mono text-xs text-slate-400">03</span>
+              </div>
+
+              <div className="mt-7">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
+                  Built for regional commerce
+                </h3>
+                <p className="mt-2.5 font-sans text-[0.94rem] leading-[1.68] text-slate-300/85">
+                  UAE FTA &amp; Saudi ZATCA VAT, Indian GST billing, bilingual English/Arabic RTL interfaces, and regional payment gateways are native to our workflow.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 04: Post-Launch Support */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-bone/12 bg-[#0C1324]/95 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#6326C5]/55 hover:bg-[#101A30] md:col-span-2"
+            >
+              <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-[#070B14] text-[#8B5CF6]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </span>
+                <span className="font-mono text-xs text-slate-400">04</span>
+              </div>
+
+              <div className="mt-7">
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-white">
+                  Support that outlasts launch
+                </h3>
+                <p className="mt-2.5 font-sans text-[0.93rem] leading-[1.68] text-slate-300/85">
+                  Proactive monitoring, automated backups, security patches, and a dedicated engineer on call.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 05: Custom Engineering Craft (4 cols wide — balanced split interior) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[24px] border border-bone/12 bg-[#0C1324]/95 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/45 hover:bg-[#101A30] sm:flex-row sm:items-center md:col-span-4"
+            >
+              <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+
+              <div className="max-w-md">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-[#070B14] text-[#2CE0FF]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </span>
+                  <span className="font-mono text-xs text-[#2CE0FF]">05 · Zero Templates</span>
+                </div>
+
+                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
+                  Bespoke craft, never bloated templates
+                </h3>
+                <p className="mt-2 font-sans text-[0.94rem] leading-[1.68] text-slate-300/85">
+                  Every interface and backend service is engineered cleanly around your brand identity, operational speed, and security requirements.
+                </p>
+              </div>
+
+              {/* Right Guarantee Tags */}
+              <div className="flex shrink-0 flex-col gap-2.5 border-t border-bone/10 pt-5 sm:border-l sm:border-t-0 sm:pl-7 sm:pt-0">
+                {[
+                  { label: '95+ Core Web Vitals', dot: '#16BDEB' },
+                  { label: 'Clean Type-Safe Code', dot: '#3B82F6' },
+                  { label: 'Tailored Brand UX', dot: '#8B5CF6' },
+                ].map((badge) => (
+                  <div
+                    key={badge.label}
+                    className="inline-flex items-center gap-2.5 rounded-xl border border-bone/10 bg-[#070B14]/90 px-3.5 py-2 font-mono text-[11px] font-medium text-slate-200"
+                  >
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: badge.dot }} />
+                    <span>{badge.label}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
