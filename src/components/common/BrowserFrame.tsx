@@ -8,6 +8,7 @@ interface BrowserFrameProps {
   className?: string;
   aspect?: string;
   priority?: boolean;
+  objectPosition?: string;
 }
 
 export const BrowserFrame: React.FC<BrowserFrameProps> = ({
@@ -17,6 +18,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
   className = '',
   aspect = 'aspect-[16/10]',
   priority = false,
+  objectPosition = 'object-top',
 }) => {
   return (
     <div className={`frame ${className}`}>
@@ -34,7 +36,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-top"
+          className={`absolute inset-0 h-full w-full object-cover ${objectPosition}`}
         />
       </div>
     </div>

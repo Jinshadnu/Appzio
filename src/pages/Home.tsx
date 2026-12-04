@@ -327,18 +327,20 @@ const heroShowcaseItems = [
     label: 'Bestie',
     category: 'FMCG Brand · Kerala, India',
     url: 'bestiedetergents.com',
-    image: '/assets/projects/bestie-preview.webp',
+    image: '/assets/projects/bestie-hero.jpg',
     metric: '5.0★ Brand Showcase',
     accent: '#2364D8',
+    objectPosition: 'object-center',
   },
   {
     slug: 'ghaf-books-media',
     label: 'Ghaf Books',
     category: 'E-commerce · India & GCC',
     url: 'ghafbooksandmedia.com',
-    image: '/assets/projects/ghafbooks-preview.png',
+    image: '/assets/projects/ghafbooks-hero.png',
     metric: 'Instant Search & Checkout',
     accent: '#6326C5',
+    objectPosition: 'object-center',
   },
   {
     slug: 'primetime-erp',
@@ -543,6 +545,7 @@ export const Home: React.FC = () => {
                         src={activeHero.image}
                         alt={`${activeHero.label} — ${activeHero.category}`}
                         aspect="aspect-[16/10]"
+                        objectPosition={activeHero.objectPosition || 'object-top'}
                         priority
                       />
                     </motion.div>
