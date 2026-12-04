@@ -331,6 +331,66 @@ const defaultProjects: Project[] = [
     is_featured: 1,
     is_published: 1,
     display_order: 5
+  },
+  {
+    id: 6,
+    title: 'Bestie Detergent Products',
+    slug: 'bestie-detergents',
+    category: 'Business Website Development',
+    client: 'Bestie Detergent Products (Changaramkulam, Kerala)',
+    tagline: 'Experience the power of perfect clean — modern FMCG brand & product showcase.',
+    short_description: 'A high-impact FMCG brand website showcasing liquid detergents, dishwash, floor cleaners, and wholesale supply across Kerala.',
+    overview: 'Bestie Detergent Products is a fast-growing FMCG cleaning and detergent brand based in Changaramkulam, Kerala. Appzio engineered a vibrant, high-speed product showcase website featuring smooth motion choreography, structured local SEO schemas, product catalog highlights, and direct wholesale WhatsApp enquiry channels.',
+    objectives: 'Establish a strong consumer and distributor brand identity online; showcase the complete range of laundry liquids, dishwash, and floor cleaners; capture direct retail and bulk distributor enquiries.',
+    challenges: 'Presenting multiple household cleaning SKUs with crisp visual polish and smooth 3D/motion accents while keeping mobile load speeds instantaneous.',
+    solutions: 'Built a modern React and Tailwind CSS frontend with preloaded WebP hero visuals, smooth Lenis scrolling, Schema.org LocalBusiness structured data, and one-tap distributor WhatsApp routing.',
+    key_features: [
+      'Complete FMCG Product Showcase (Laundry Liquid, Dishwash, Floor Cleaners)',
+      'Preloaded WebP Visual Architecture & Smooth Motion Choreography',
+      'LocalBusiness & FMCG Schema.org Structured Data for Kerala SEO',
+      'Direct Retail & Bulk Distributor WhatsApp Enquiry Routing',
+      'Mobile-First High-Speed Performance Across All Devices'
+    ],
+    technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'Three.js', 'Local SEO'],
+    thumbnail: '/assets/projects/bestie-preview.webp',
+    cover_image: '/assets/projects/bestie-preview.webp',
+    gallery_images: [
+      '/assets/projects/bestie-preview.webp'
+    ],
+    live_url: 'https://bestiedetergents.com/',
+    is_featured: 1,
+    is_published: 1,
+    display_order: 6
+  },
+  {
+    id: 7,
+    title: 'Prime Time ERP',
+    slug: 'primetime-erp',
+    category: 'ERP & Billing Software',
+    client: 'Prime Time Typing Services (Abu Dhabi, UAE)',
+    tagline: 'Custom enterprise ERP, UAE VAT invoicing, and typing-center operations software.',
+    short_description: 'A tailored ERP and billing software suite managing customer transactions, government fee ledgers, automated UAE VAT invoices, and multi-staff reporting.',
+    overview: 'Prime Time ERP is a bespoke operational and financial management system engineered by Appzio for UAE typing and document clearing centers. It unifies daily service billing, government fee vs. service charge accounting, corporate credit accounts, automated UAE FTA-compliant VAT invoicing, and real-time profit & cash-drawer reconciliation.',
+    objectives: 'Replace error-prone spreadsheets with a single real-time ERP; separate government fees from taxable service charges for accurate UAE VAT filing; track corporate client balances and staff productivity.',
+    challenges: 'Handling complex split-tax invoicing (non-taxable government charges alongside 5% UAE VAT service fees) at high counter speed without slowing down staff.',
+    solutions: 'Engineered a fast, keyboard-friendly billing & ERP architecture with automated split-VAT calculations, instant PDF/thermal receipt printing, corporate ledger statements, and role-based executive dashboards.',
+    key_features: [
+      'UAE FTA-Compliant Split-VAT Invoicing (Govt Fee + 5% VAT Service Charge)',
+      'Corporate Client Credit Ledgers & Automated Statement Generation',
+      'Real-Time Cash Drawer, Card & Bank Reconciliation',
+      'Multi-Staff Performance Tracking & Role-Based Access Control (RBAC)',
+      'Instant PDF & Thermal Receipt Printing with WhatsApp Dispatch'
+    ],
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'UAE VAT Engine', 'Thermal POS'],
+    thumbnail: '/assets/projects/apex-cover.png',
+    cover_image: '/assets/projects/apex-cover.png',
+    gallery_images: [
+      '/assets/projects/apex-cover.png'
+    ],
+    live_url: '',
+    is_featured: 1,
+    is_published: 1,
+    display_order: 7
   }
 ];
 

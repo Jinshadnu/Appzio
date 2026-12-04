@@ -11,8 +11,9 @@ const marqueeClients = [
   { name: 'Ghaf Books & Media', italic: true },
   { name: 'Prime Time Typing', italic: false },
   { name: 'Mikhael Gold & Diamonds', italic: true },
+  { name: 'Bestie Detergents', italic: false },
+  { name: 'Prime Time ERP', italic: true },
   { name: 'Carepoint Auto Hub', italic: false },
-  { name: 'Apex ERP', italic: true },
 ];
 
 const capabilities = [
@@ -267,6 +268,34 @@ const featuredFallback = [
     image: '/assets/projects/mikhaelgold-preview.png',
     accent: '#16BDEB',
     tags: ['Luxury UI', 'Art Direction', 'Mobile Showroom'],
+  },
+  {
+    slug: 'bestie-detergents',
+    num: '05',
+    category: 'FMCG brand website',
+    location: 'Kerala, India',
+    title: 'Bestie Detergents',
+    headline: 'Experience the power of perfect clean, presented with modern brand polish.',
+    description:
+      'A fast-loading FMCG product showcase for laundry liquids, dishwash and floor cleaners with structured local SEO and direct distributor enquiry routing.',
+    url: 'bestiedetergents.com',
+    image: '/assets/projects/bestie-preview.webp',
+    accent: '#2364D8',
+    tags: ['FMCG Brand', 'WebP Performance', 'Distributor Enquiries'],
+  },
+  {
+    slug: 'primetime-erp',
+    num: '06',
+    category: 'ERP & Billing Software',
+    location: 'Abu Dhabi, UAE',
+    title: 'Prime Time ERP',
+    headline: 'Custom ERP & UAE VAT billing built for high-volume service operations.',
+    description:
+      'An end-to-end ERP suite unifying split-VAT invoicing, government fee ledgers, corporate credit accounts, staff tracking and real-time cash reconciliation.',
+    url: 'primetimeerp.appzio.net',
+    image: '/assets/projects/apex-cover.png',
+    accent: '#6326C5',
+    tags: ['ERP Software', 'UAE VAT Billing', 'Corporate Ledgers'],
   },
 ];
 
