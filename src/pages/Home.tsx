@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWebsiteData } from '../context/WebsiteDataContext';
@@ -477,7 +477,7 @@ const StarSparkle: React.FC = () => (
 
 
 export const Home: React.FC = () => {
-  const { projects } = useWebsiteData();
+  const { projects, testimonials } = useWebsiteData();
   const [openCap, setOpenCap] = useState<string>('websites');
   const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
   const [workFilter, setWorkFilter] = useState<'All' | 'Websites' | 'E-commerce' | 'ERP & Software'>('All');
@@ -487,13 +487,85 @@ export const Home: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const currentTestimonial = clientTestimonials[activeTestimonial];
-  const totalProjectsCount = Math.max(projects.length, 7);
+  // Dynamically combine DB projects (via API / SQLite / MySQL) with curated presentation metadata
+  const workItems = useMemo<FeaturedWorkItem[]>(() => {
+    const published = projects.filter((p) => Number(p.is_published ?? 1) === 1);
+    if (!published.length) return featuredFallback;
+
+    const accents = ['#16BDEB', '#2364D8', '#6326C5'];
+    const fallbackMap = new Map(featuredFallback.map((f) => [f.slug, f]));
+
+    const mapped = published
+      .filter((p) => Number(p.is_featured ?? 1) === 1 || fallbackMap.has(p.slug))
+      .map((p, idx) => {
+        const preset = fallbackMap.get(p.slug);
+        const catLower = (p.category || '').toLowerCase();
+        const filterGroup: FeaturedWorkItem['filterGroup'] =
+          preset?.filterGroup ||
+          (catLower.includes('e-commerce') || catLower.includes('commerce')
+            ? 'E-commerce'
+            : catLower.includes('erp') || catLower.includes('software') || catLower.includes('billing') || catLower.includes('pos')
+            ? 'ERP & Software'
+            : 'Websites');
+
+        const cleanDomain = p.live_url
+          ? p.live_url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+          : preset?.url || `${p.slug}.appzio.net`;
+
+        return {
+          slug: p.slug,
+          num: String(idx + 1).padStart(2, '0'),
+          category: preset?.category || p.category,
+          filterGroup,
+          location: preset?.location || (p.client?.match(/\(([^)]+)\)/)?.[1] ?? 'UAE & India'),
+          title: preset?.title || p.title,
+          headline: preset?.headline || p.tagline || p.short_description,
+          description: preset?.description || p.short_description,
+          impact: preset?.impact || (p.key_features?.[0] ?? 'Custom Engineered Delivery'),
+          url: cleanDomain,
+          liveUrl: p.live_url || preset?.liveUrl,
+          image: p.thumbnail || p.cover_image || preset?.image || '/assets/projects/tephra-full.png',
+          accent: preset?.accent || accents[idx % accents.length],
+          tags: (p.technologies && p.technologies.length > 0 ? p.technologies : preset?.tags || []).slice(0, 4),
+        };
+      });
+
+    return mapped.length > 0 ? mapped : featuredFallback;
+  }, [projects]);
+
+  // Dynamically hydrate testimonials from DB while preserving initials & engagement metadata
+  const activeTestimonials = useMemo(() => {
+    const published = testimonials.filter((t) => Number(t.is_published ?? 1) === 1);
+    if (!published.length) return clientTestimonials;
+
+    const presetByName = new Map(clientTestimonials.map((c) => [c.author.toLowerCase(), c]));
+    return published.map((t) => {
+      const preset = presetByName.get(t.client_name.toLowerCase());
+      const words = t.client_name.replace(/^Dr\.\s+/i, '').trim().split(/\s+/);
+      const initials =
+        preset?.initials ||
+        ((words[0]?.[0] || 'A') + (words[words.length - 1]?.[0] || 'Z')).toUpperCase();
+
+      return {
+        quote: t.review,
+        author: t.client_name,
+        initials,
+        role: t.client_title || preset?.role || 'Executive Partner',
+        company: t.company || preset?.company || '',
+        engagement: preset?.engagement || 'Verified Client Delivery',
+        projectSlug: preset?.projectSlug || 'tephra-ae',
+      };
+    });
+  }, [testimonials]);
+
+  const safeTestimonialIdx = activeTestimonial < activeTestimonials.length ? activeTestimonial : 0;
+  const currentTestimonial = activeTestimonials[safeTestimonialIdx] || clientTestimonials[0];
+  const totalProjectsCount = Math.max(projects.length, workItems.length, 7);
 
   const prevTestimonial = () =>
-    setActiveTestimonial((i) => (i === 0 ? clientTestimonials.length - 1 : i - 1));
+    setActiveTestimonial((i) => (i === 0 ? activeTestimonials.length - 1 : i - 1));
   const nextTestimonial = () =>
-    setActiveTestimonial((i) => (i + 1) % clientTestimonials.length);
+    setActiveTestimonial((i) => (i + 1) % activeTestimonials.length);
 
   return (
     <div className="bg-ink text-bone">
@@ -1165,7 +1237,7 @@ export const Home: React.FC = () => {
 
           {/* Architectural Case Study Stage Cards */}
           <div className="mt-12 space-y-8 sm:space-y-10">
-            {featuredFallback
+            {workItems
               .filter((w) => workFilter === 'All' || w.filterGroup === workFilter)
               .map((work, idx) => {
                 const reversed = idx % 2 === 1;
@@ -1391,7 +1463,7 @@ export const Home: React.FC = () => {
 
             <div className="flex items-center gap-4">
               <div className="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs font-medium text-slate-600 shadow-2xs" aria-live="polite">
-                0{activeTestimonial + 1} / 0{clientTestimonials.length}
+                0{safeTestimonialIdx + 1} / 0{activeTestimonials.length}
               </div>
               <div className="flex gap-2">
                 <button
@@ -1502,8 +1574,8 @@ export const Home: React.FC = () => {
 
           {/* Interactive Client Selector Strip */}
           <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Choose testimonial">
-            {clientTestimonials.map((t, i) => {
-              const isSelected = i === activeTestimonial;
+            {activeTestimonials.map((t, i) => {
+              const isSelected = i === safeTestimonialIdx;
               return (
                 <button
                   key={t.author}

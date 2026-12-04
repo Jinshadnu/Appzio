@@ -197,11 +197,11 @@ const defaultProjects: Project[] = [
       'Interactive Office Geo-Location & Contact Clearing'
     ],
     technologies: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Corporate SEO', 'Responsive UI'],
-    thumbnail: '/assets/projects/tephra-preview.png',
+    thumbnail: '/assets/projects/tephra-full.png',
     cover_image: '/assets/projects/tephra-full.png',
     gallery_images: [
-      '/assets/projects/tephra-preview.png',
-      '/assets/projects/tephra-full.png'
+      '/assets/projects/tephra-full.png',
+      '/assets/projects/tephra-preview.png'
     ],
     live_url: 'https://tephra.ae/',
     is_featured: 1,

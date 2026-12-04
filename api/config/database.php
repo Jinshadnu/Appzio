@@ -340,7 +340,7 @@ class Database {
                     'solutions' => 'Developed a custom lightweight architecture with Swiss Neo-Grotesque typography, semantic JSON-LD structured data for UAE local business SEO, structured service matrices, and rapid WhatsApp procurement routing.',
                     'key_features' => '["High-Performance Engineering Service Matrix (Mechanical, Electrical, Plumbing, Lighting)", "UAE Corporate Schema & Local SEO Structured Data for Dubai Contracting", "Swiss Neo-Grotesque Minimalist Typography & Clean Spacing", "Direct WhatsApp Procurement & Project Consultation Triggers", "Interactive Office Geo-Location & Contact Clearing"]',
                     'technologies' => '["HTML5", "Tailwind CSS", "JavaScript", "Corporate SEO", "Responsive UI"]',
-                    'thumbnail' => '/assets/projects/tephra-preview.png',
+                    'thumbnail' => '/assets/projects/tephra-full.png',
                     'cover_image' => '/assets/projects/tephra-full.png',
                     'gallery_images' => '["/assets/projects/tephra-preview.png", "/assets/projects/tephra-full.png"]',
                     'live_url' => 'https://tephra.ae/',
