@@ -695,29 +695,46 @@ export const Home: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Right Column (8 cols): Monumental Manifesto + 3 Elevated Pillar Cards */}
+            {/* Right Column (8 cols): Crisp Executive Headline, Lead Copy + 3 Elevated Pillar Cards */}
             <div className="flex flex-col justify-between lg:col-span-8">
-              <motion.p
+              <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-[clamp(1.75rem,3.3vw,3.15rem)] leading-[1.12] tracking-[-0.032em] text-bone/50"
               >
-                We don’t just write code. We partner with forward-looking businesses to build{' '}
-                <span className="text-bone">digital assets that raise their reputation</span> and{' '}
-                <span className="serif-accent text-brand-gradient-bright">accelerate growth</span> — measured in enquiries, conversions and hours given back to your team.
-              </motion.p>
+                <p className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#16BDEB]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#16BDEB]" />
+                  Engineering Excellence · Business Impact
+                </p>
+
+                <h2 className="font-display text-[clamp(1.9rem,3.35vw,3.1rem)] font-bold leading-[1.16] tracking-[-0.03em] text-white">
+                  We partner with ambitious businesses to build{' '}
+                  <span
+                    className="bg-clip-text text-transparent"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(115deg, #2CE0FF 0%, #3B82F6 50%, #8B5CF6 100%)',
+                    }}
+                  >
+                    digital assets that elevate reputation and accelerate growth.
+                  </span>
+                </h2>
+
+                <p className="mt-5 max-w-2xl font-sans text-[1.02rem] leading-[1.75] text-slate-300/90 sm:text-[1.1rem]">
+                  We don’t just write code. Every architecture, interface, and workflow we engineer is measured by real commercial outcomes — qualified enquiries, higher conversions, and operational hours returned to your team.
+                </p>
+              </motion.div>
 
               {/* 3 Elevated Glassmorphic Pillar Cards */}
-              <div className="mt-12 grid gap-4 sm:grid-cols-3">
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {[
                   {
                     num: '01',
                     title: 'Design-led',
                     tag: 'UI/UX · Motion',
                     accent: '#16BDEB',
-                    body: 'Obsessive typography, considered motion and interfaces your customers trust on first visit.',
+                    body: 'Refined visual hierarchy, considered motion, and modern interfaces that earn customer trust instantly.',
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 20h9" />
@@ -729,7 +746,7 @@ export const Home: React.FC = () => {
                     num: '02',
                     title: 'Engineering-first',
                     tag: 'React · Flutter · Node',
-                    accent: '#2364D8',
+                    accent: '#3B82F6',
                     body: 'Production-tested stacks — React, Next.js, Flutter, Node.js, PostgreSQL — never bloated templates.',
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -742,8 +759,8 @@ export const Home: React.FC = () => {
                     num: '03',
                     title: 'Business-driven',
                     tag: 'Conversion · ROI',
-                    accent: '#6326C5',
-                    body: 'Every screen is judged on what it delivers for your enquiries, sales and daily operations.',
+                    accent: '#8B5CF6',
+                    body: 'Every screen is architected around measurable results across enquiries, sales, and daily operations.',
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -758,7 +775,7 @@ export const Home: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-bone/10 bg-ink-2/90 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/40 hover:bg-ink-3/90"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800/90 bg-[#0C1324]/95 p-6 shadow-lg transition-all duration-500 hover:-translate-y-1 hover:border-[#16BDEB]/45 hover:bg-[#101A30]"
                   >
                     {/* Hover Top Brand Line */}
                     <span
@@ -769,23 +786,23 @@ export const Home: React.FC = () => {
                     <div>
                       <div className="flex items-center justify-between">
                         <span
-                          className="grid h-10 w-10 place-items-center rounded-xl border border-bone/10 bg-ink/80 transition-colors group-hover:border-[#16BDEB]/40"
+                          className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-[#070B14] transition-colors group-hover:border-[#16BDEB]/40"
                           style={{ color: pillar.accent }}
                         >
                           {pillar.icon}
                         </span>
-                        <span className="font-mono text-[11px] text-bone/35">{pillar.num}</span>
+                        <span className="font-mono text-[11px] font-medium text-slate-400">{pillar.num}</span>
                       </div>
 
-                      <p className="mt-6 font-display text-xl font-semibold tracking-tight text-bone">
+                      <h3 className="mt-6 font-display text-[1.2rem] font-bold tracking-[-0.02em] text-white">
                         {pillar.title}
-                      </p>
-                      <p className="mt-2.5 text-[0.9rem] leading-relaxed text-bone/60">
+                      </h3>
+                      <p className="mt-2.5 font-sans text-[0.92rem] leading-[1.65] text-slate-300/85">
                         {pillar.body}
                       </p>
                     </div>
 
-                    <p className="mt-6 border-t border-bone/10 pt-3.5 font-mono text-[10px] uppercase tracking-[0.15em] text-[#16BDEB]/80">
+                    <p className="mt-6 border-t border-white/10 pt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2CE0FF]">
                       {pillar.tag}
                     </p>
                   </motion.div>

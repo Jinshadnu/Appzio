@@ -45,11 +45,11 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Geist"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', '"Geist"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-        heading: ['"Bricolage Grotesque"', 'sans-serif'],
+        sans: ['"Inter"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
       },
       backgroundImage: {
         'brand-gradient': 'linear-gradient(120deg, #16BDEB 0%, #2364D8 50%, #6326C5 100%)',

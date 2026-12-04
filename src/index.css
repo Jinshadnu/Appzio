@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Appzio Logo Theme Palette */
   --color-ink: #070B14;
@@ -43,8 +43,8 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   /* Custom Sleek Scrollbar */
@@ -81,10 +81,10 @@
 }
 
 .serif-accent {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .text-brand-gradient {
@@ -95,7 +95,7 @@
 }
 
 .text-brand-gradient-bright {
-  background-image: linear-gradient(120deg, #38D4FF 0%, #3B82F6 50%, #9353F5 100%);
+  background-image: linear-gradient(115deg, #2CE0FF 0%, #3B82F6 48%, #8B5CF6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
