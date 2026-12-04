@@ -386,29 +386,58 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-ink text-bone">
       {/* ══════════════════════════════════════════════════
-          SECTION 1 — EXECUTIVE HERO BANNER
+          SECTION 1 — EXECUTIVE HERO BANNER (Transparent HD Studio Background)
       ══════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden pb-20 pt-28 sm:pt-32 lg:min-h-[92vh] lg:flex lg:items-center lg:pb-24 lg:pt-32">
-        {/* Architectural Grid + Subtle Layered Appzio Brand Lighting */}
-        <div className="grid-lines pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
+      <section className="relative overflow-hidden pb-20 pt-28 sm:pt-32 lg:min-h-[94vh] lg:flex lg:items-center lg:pb-24 lg:pt-32">
+        {/* 1. High-Definition Transparent Studio Photograph */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <img
+            src={getAssetUrl('/assets/hero/hero-agency-studio-hd.jpg')}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="h-full w-full scale-[1.02] object-cover object-center opacity-[0.44] saturate-[1.08]"
+          />
+
+          {/* 2. Calibrated Horizontal Transparency Gradient (Crisp left text contrast + visible center/right studio depth) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(95deg, rgba(7,11,20,0.90) 0%, rgba(7,11,20,0.74) 38%, rgba(7,11,20,0.52) 66%, rgba(7,11,20,0.80) 100%)',
+            }}
+          />
+
+          {/* 3. Seamless Top Navbar & Bottom Section Vertical Fade */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(7,11,20,0.80) 0%, rgba(7,11,20,0.10) 20%, rgba(7,11,20,0.15) 76%, #070B14 100%)',
+            }}
+          />
+        </div>
+
+        {/* 4. Subtle Architectural Grid + Layered Appzio Brand Lighting */}
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -right-32 -top-24 h-[640px] w-[640px] rounded-full opacity-90 blur-[110px]"
+          className="pointer-events-none absolute -right-32 -top-24 h-[640px] w-[640px] rounded-full opacity-80 blur-[120px]"
           style={{
             background:
-              'radial-gradient(closest-side, rgba(22,189,235,0.22), rgba(35,100,216,0.16) 45%, rgba(99,38,197,0.12) 72%, transparent)',
+              'radial-gradient(closest-side, rgba(22,189,235,0.20), rgba(35,100,216,0.14) 45%, rgba(99,38,197,0.12) 72%, transparent)',
           }}
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-75 blur-[120px]"
+          className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-65 blur-[120px]"
           style={{
             background:
-              'radial-gradient(closest-side, rgba(99,38,197,0.18), rgba(35,100,216,0.1) 55%, transparent)',
+              'radial-gradient(closest-side, rgba(99,38,197,0.16), rgba(35,100,216,0.10) 55%, transparent)',
           }}
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#16BDEB]/30 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#16BDEB]/35 to-transparent"
           aria-hidden="true"
         />
 
