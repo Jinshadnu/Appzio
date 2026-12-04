@@ -268,32 +268,40 @@ const clientTestimonials = [
     quote:
       'Appzio delivered a corporate web presence that perfectly aligns with our engineering caliber. The minimalism, loading speed and clear technical service matrices have significantly boosted our credibility during international contractor pre-qualifications in Dubai.',
     author: 'Fahad Al-Mazrouei',
+    initials: 'FA',
     role: 'Executive Director',
     company: 'TEPHRA MEP Contracting, Dubai',
+    engagement: 'Corporate Portal · Dubai, UAE',
     projectSlug: 'tephra-ae',
   },
   {
     quote:
       'Working with Appzio transformed our literary catalog into a seamless online bookstore. Our readers love the effortless browsing, fast search, and clean reading aesthetic across both mobile and desktop.',
     author: 'Dr. Abdul Rahman Ghaf',
+    initials: 'AG',
     role: 'Founder & Publisher',
     company: 'Ghaf Books & Media LLP',
+    engagement: 'E-commerce Bookstore · India & GCC',
     projectSlug: 'ghaf-books-media',
   },
   {
     quote:
       'Our Abu Dhabi clients needed a simple way to understand over thirty government typing and visa services. Appzio structured everything with clarity and integrated direct WhatsApp routing that doubled our daily enquiries.',
     author: 'Mohammed Mansoor',
+    initials: 'MM',
     role: 'Managing Partner',
     company: 'Prime Time Typing Services, Abu Dhabi',
+    engagement: 'Bilingual Portal & ERP · Abu Dhabi',
     projectSlug: 'prime-time-typing',
   },
   {
     quote:
       'Appzio captured the royal heritage of our bridal collections in a refined digital showcase. Every detail—from typography to mobile responsiveness—communicates luxury and trust.',
     author: 'Suhail Mikhael',
+    initials: 'SM',
     role: 'Creative Director',
     company: 'Mikhael Gold & Diamonds, Kerala',
+    engagement: 'Luxury Digital Showroom · Kerala',
     projectSlug: 'mikhael-gold-diamonds',
   },
 ];
@@ -1329,32 +1337,49 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ══════════════════════════════════════════════════
-          SECTION 7 — 05 CLIENT WORDS (Light Paper Band + Interactive Slider)
+          SECTION 7 — 05 CLIENT WORDS (Executive Endorsement Stage)
       ══════════════════════════════════════════════════ */}
-      <section aria-labelledby="testimonials-heading" className="bg-paper py-24 text-ink sm:py-32">
-        <div className="shell">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+      <section
+        aria-labelledby="testimonials-heading"
+        className="relative overflow-hidden bg-[#F5F8FD] py-24 text-ink sm:py-32"
+      >
+        {/* Subtle Light Cyan/Blue Ambient Depth */}
+        <div
+          className="pointer-events-none absolute -right-40 top-10 h-[500px] w-[500px] rounded-full opacity-60 blur-[130px]"
+          style={{
+            background:
+              'radial-gradient(closest-side, rgba(22,189,235,0.12), rgba(35,100,216,0.08) 55%, transparent)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="shell relative">
+          {/* Header Row */}
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-slate-200/80 pb-10">
             <div>
               <SectionLabel index="05" label="Client words" tone="light" />
-              <h2 id="testimonials-heading" className="mt-6 text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.96] text-ink">
+              <h2
+                id="testimonials-heading"
+                className="mt-5 font-display text-[clamp(2.3rem,4.4vw,3.85rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#070B14]"
+              >
                 Trusted by founders
                 <br />
-                and <span className="serif-accent text-brand-gradient">directors.</span>
+                and <span className="text-brand-gradient">directors.</span>
               </h2>
             </div>
 
             <div className="flex items-center gap-4">
-              <p className="font-mono text-sm text-ink/50" aria-live="polite">
+              <div className="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs font-medium text-slate-600 shadow-2xs" aria-live="polite">
                 0{activeTestimonial + 1} / 0{clientTestimonials.length}
-              </p>
+              </div>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={prevTestimonial}
                   aria-label="Previous testimonial"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:border-[#2364D8] hover:bg-[#2364D8] hover:text-white"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-[#070B14] shadow-xs transition-all hover:border-transparent hover:bg-brand-gradient hover:text-white"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 12H4M10 6l-6 6 6 6" />
                   </svg>
                 </button>
@@ -1362,7 +1387,7 @@ export const Home: React.FC = () => {
                   type="button"
                   onClick={nextTestimonial}
                   aria-label="Next testimonial"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:border-[#2364D8] hover:bg-[#2364D8] hover:text-white"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-[#070B14] shadow-xs transition-all hover:border-transparent hover:bg-brand-gradient hover:text-white"
                 >
                   <ArrowRightIcon size={16} />
                 </button>
@@ -1370,49 +1395,139 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          <figure className="mt-16 grid gap-10 border-t hairline-dark pt-12 lg:grid-cols-12">
-            <span
-              aria-hidden="true"
-              className="serif-accent text-brand-gradient -mt-6 text-[9rem] leading-none lg:col-span-1"
-            >
-              “
-            </span>
-            <blockquote className="lg:col-span-8">
-              <p className="font-display text-[clamp(1.55rem,2.7vw,2.5rem)] font-normal leading-[1.22] tracking-[-0.025em] text-ink">
-                {currentTestimonial.quote}
-              </p>
-            </blockquote>
-            <figcaption className="flex flex-col justify-end gap-1 lg:col-span-3">
-              <p className="text-lg font-medium text-ink">{currentTestimonial.author}</p>
-              <p className="text-sm text-ink/60">{currentTestimonial.role}</p>
-              <p className="text-sm text-ink/60">{currentTestimonial.company}</p>
-              <Link
-                to={`/portfolio/${currentTestimonial.projectSlug}`}
-                className="link-underline mt-4 w-fit text-sm font-medium text-[#2364D8]"
-              >
-                View the project
-              </Link>
-            </figcaption>
-          </figure>
+          {/* Executive Endorsement Stage Card */}
+          <div className="mt-10 overflow-hidden rounded-[26px] border border-slate-200/90 bg-white shadow-[0_24px_65px_-20px_rgba(15,23,42,0.09)]">
+            {/* Top Brand Accent Strip */}
+            <div className="h-[3px] w-full bg-brand-gradient" aria-hidden="true" />
 
-          {/* Progress Bars Selector */}
-          <div className="mt-14 flex gap-2" aria-label="Choose testimonial">
-            {clientTestimonials.map((t, i) => (
-              <button
-                key={t.author}
-                type="button"
-                onClick={() => setActiveTestimonial(i)}
-                aria-pressed={i === activeTestimonial}
-                aria-label={`Testimonial from ${t.author}`}
-                className="h-1 flex-1 overflow-hidden rounded-full bg-ink/10"
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={currentTestimonial.author}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12"
               >
-                <span
-                  className={`block h-full origin-left bg-brand-gradient transition-transform duration-700 ${
-                    i === activeTestimonial ? 'scale-x-100' : 'scale-x-0'
+                {/* Quote Column (8 cols) */}
+                <div className="flex flex-col justify-between gap-6 lg:col-span-8">
+                  {/* Top Badges: Quote Icon + 5 Stars + Verified Tag */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-[#2364D8]">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M11.3 4.3C6.8 6.4 4.2 9.7 4 14.3V20h7v-7H7.4c.3-2.6 1.8-4.7 4.7-6.3l-.8-2.4Zm10.7 0c-4.5 2.1-7.1 5.4-7.3 10V20h7v-7h-3.6c.3-2.6 1.8-4.7 4.7-6.3l-.8-2.4Z" />
+                      </svg>
+                    </span>
+
+                    <div className="flex items-center gap-0.5 text-[#2364D8]" aria-label="5 out of 5 stars">
+                      {[...Array(5)].map((_, sIdx) => (
+                        <svg key={sIdx} width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                        </svg>
+                      ))}
+                    </div>
+
+                    <span className="rounded-full border border-blue-200/80 bg-blue-50/70 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2364D8]">
+                      Verified Client Delivery
+                    </span>
+                  </div>
+
+                  <blockquote>
+                    <p className="font-display text-[clamp(1.32rem,2.2vw,1.95rem)] font-medium leading-[1.4] tracking-[-0.02em] text-[#070B14]">
+                      “{currentTestimonial.quote}”
+                    </p>
+                  </blockquote>
+                </div>
+
+                {/* Author & Case Study Panel (4 cols) */}
+                <figcaption className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/80 bg-[#F7F9FD] p-6 lg:col-span-4">
+                  <div className="flex items-center gap-4">
+                    <div className="grid h-13 w-13 shrink-0 place-items-center rounded-full bg-brand-gradient px-3.5 py-3 font-display text-sm font-bold text-white shadow-brand-sm">
+                      {currentTestimonial.initials}
+                    </div>
+                    <div>
+                      <p className="font-display text-lg font-bold tracking-tight text-[#070B14]">
+                        {currentTestimonial.author}
+                      </p>
+                      <p className="font-sans text-xs font-medium text-slate-600">
+                        {currentTestimonial.role}
+                      </p>
+                      <p className="mt-0.5 font-sans text-xs text-slate-500">
+                        {currentTestimonial.company}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-200/80 pt-5">
+                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      Delivered Engagement
+                    </p>
+                    <p className="mt-1 font-sans text-xs font-semibold text-slate-700">
+                      {currentTestimonial.engagement}
+                    </p>
+
+                    <Link
+                      to={`/portfolio/${currentTestimonial.projectSlug}`}
+                      className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-sans text-xs font-semibold text-[#2364D8] shadow-2xs transition-all hover:border-[#2364D8]/40 hover:bg-blue-50/50"
+                    >
+                      <span>View case study</span>
+                      <ArrowUpRightIcon size={14} />
+                    </Link>
+                  </div>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
+
+          {/* Interactive Client Selector Strip */}
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Choose testimonial">
+            {clientTestimonials.map((t, i) => {
+              const isSelected = i === activeTestimonial;
+              return (
+                <button
+                  key={t.author}
+                  type="button"
+                  onClick={() => setActiveTestimonial(i)}
+                  aria-pressed={isSelected}
+                  aria-label={`Testimonial from ${t.author}`}
+                  className={`group relative overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${
+                    isSelected
+                      ? 'border-[#2364D8]/35 bg-white shadow-md'
+                      : 'border-slate-200/80 bg-white/60 hover:border-slate-300 hover:bg-white'
                   }`}
-                />
-              </button>
-            ))}
+                >
+                  {isSelected && (
+                    <span
+                      className="absolute inset-x-0 bottom-0 h-[2.5px] bg-brand-gradient"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full font-mono text-[10px] font-bold transition-colors ${
+                        isSelected
+                          ? 'bg-brand-gradient text-white'
+                          : 'bg-slate-200/80 text-slate-600 group-hover:bg-blue-100 group-hover:text-[#2364D8]'
+                      }`}
+                    >
+                      {t.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <p
+                        className={`truncate font-display text-xs font-bold ${
+                          isSelected ? 'text-[#070B14]' : 'text-slate-700'
+                        }`}
+                      >
+                        {t.author}
+                      </p>
+                      <p className="truncate font-sans text-[11px] text-slate-500">
+                        {t.company}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
